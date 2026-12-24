@@ -1,55 +1,66 @@
 // Combiné d'instruments et écran central de la voiture (canvas -> texture)
 import {dessine} from './symboles.js'; import {allume} from './simu.js';
 const F=(p,z)=>`${p} ${z}px "Overpass Variable",sans-serif`;
-const MODES={confort:['CONFORT','#2563ff','#0b1f7a'],eco:['ECO','#2fbf4a','#0c4a20'],sport:['SPORT','#ff3b30','#6a0d0a'],perso:['MY SENSE','#b04dff','#3b0f66']};
+const MODES={confort:['CONFORT','#2563ff','#0b1f7a'],eco:['ECO','#4f9d17','#0a3a0b'],sport:['SPORT','#ff3b30','#6a0d0a'],perso:['MY SENSE','#b04dff','#3b0f66']};
 export {MODES};
-// position des témoins sur le combiné (pour les montrer et les reconnaître au toucher), d'après les photos officielles :
-// deux colonnes dans le cadre noir, les feux en bas du panneau bleu, les alertes en haut
-export const VOYANTS={cligno_g:[44,176],stop:[44,240],frein_p:[44,304],ceinture:[44,368],porte:[44,112],cligno_d:[980,176],frein:[980,240],airbag:[980,304],service:[980,368],autohold:[980,112],
- moteur:[500,40],abs:[558,40],esp:[616,40],pneu:[674,40],direction:[732,40],batterie:[500,98],huile:[558,98],temp_eau:[616,98],position:[136,232],croisement:[136,290],route:[136,174],brouillard_av:[194,348],brouillard_ar:[136,348],carburant:[150,452],jauge:[262,452]};
-export function voyantA(uv){const x=uv.x*1024,y=uv.y*490;let m=null,d=46;for(const k in VOYANTS){const[a,b]=VOYANTS[k],q=k=='jauge'?Math.max(Math.abs(x-a)-78,Math.abs(y-b)-14,0):Math.hypot(x-a,y-b);if(q<d){d=q;m=k}}return m}
+// position des témoins sur le combiné (pour les montrer et les reconnaître au toucher), d'après la photo d'une Clio 6 à la
+// mise du contact : jaunes sous la vitesse, rouges au-dessus de la température, serrage et alerte à gauche, airbag à droite.
+// Feux, portes et clignotants n'y sont pas allumés : ils occupent les deux colonnes des bords.
+export const VOYANTS={cligno_g:[32,120],autohold:[32,172],porte:[32,218],alerte:[32,264],frein_p:[32,310],
+ cligno_d:[990,120],route:[990,168],croisement:[990,214],airbag:[990,262],position:[990,310],brouillard_ar:[990,356],brouillard_av:[990,402],
+ ceinture:[96,168],service:[138,302],abs:[126,340],esp:[159,340],esp_off:[192,340],collision:[225,340],freinage_off:[258,340],veille_off:[291,340],pneu:[324,340],attention:[359,340],voie_off:[366,382],moteur:[403,382],
+ huile:[730,374],frein:[768,374],direction:[806,374],batterie:[844,374],stop:[893,374],temp_eau:[722,420],carburant:[131,422],jauge:[210,422]};
+export function voyantA(uv){const x=uv.x*1024,y=uv.y*490;let m=null,d=40;for(const k in VOYANTS){const[a,b]=VOYANTS[k],q=k=='jauge'?Math.max(Math.abs(x-a)-58,Math.abs(y-b)-14,0):Math.hypot(x-a,y-b);if(q<d){d=q;m=k}}return m}
 const quad=(c,P)=>{c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()};
+const trait=(c,x,y0,y1,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='butt';c.beginPath();c.moveTo(x+(310-y0)*.5-27,y0);c.lineTo(x+(310-y1)*.5-27,y1);c.stroke()};
+// segments inclinés au-dessus d'un filet, comme les jauges de carburant et de température
+const jauge=(c,x,y,n,w,f,rouge)=>{for(let i=0;i<n;i++){const a=x+i*(w+3);c.fillStyle='#dfe6ea';const k=Math.max(0,Math.min(1,f*n-i));if(k>0){quad(c,[[a+6,y-9],[a+6+w*k,y-9],[a+w*k,y],[a,y]]);c.fill()}c.fillStyle='#6f7a80';c.fillRect(a-1,y+3,w,3);if(i==rouge){c.fillStyle='#e8231c';rouge?c.fillRect(a+w*.55,y+3,w*.45,3):c.fillRect(a-1,y+3,w*.45,3)}}};
 export function combine(c,e,t){
- const W=1024,H=490; c.globalAlpha=1;c.fillStyle='#020308';c.fillRect(0,0,W,H);
+ const W=1024,H=490; c.globalAlpha=1;c.fillStyle='#030506';c.fillRect(0,0,W,H);
  if(e.contact==0){ if(e.porteOuverte&&e.reveil){dessine(c,'porte',W/2,H/2,120,'#ff3b30',6)} return; }
- const [nom,c1,c2]=MODES[e.mode], blink=allume(e,t), demar=t-e.tContact<2.6||e.test, prete=e.contact==2;
+ const [nom,c1,c2]=MODES[e.mode], blink=allume(e,t), demar=t-e.tContact<2.6||e.test, prete=e.contact==2, eco=e.mode=='eco', enc=eco?'#071004':'#fff', av=e.avaries||{};
  const N=(x,y,s,z,p=700,al='center',col='#fff')=>{c.fillStyle=col;c.font=F(p,z);c.textAlign=al;c.fillText(s,x,y)};
- // panneau de vitesse : dégradé clair vers la diagonale
- const g=c.createRadialGradient(330,230,20,300,240,320);g.addColorStop(0,c1);g.addColorStop(.35,c1);g.addColorStop(1,c2);c.fillStyle=g;quad(c,[[92,14],[452,14],[316,428],[92,428]]);c.fill();
- c.fillStyle='rgba(255,255,255,.20)';quad(c,[[428,14],[452,14],[316,428],[292,428]]);c.fill();
- // panneau de droite et socle, plus sombres
- const g3=c.createLinearGradient(760,400,960,20);g3.addColorStop(0,'rgba(0,0,0,0)');g3.addColorStop(1,c2);c.fillStyle=g3;quad(c,[[866,14],[936,14],[936,394],[742,394]]);c.fill();
- const g4=c.createLinearGradient(0,330,0,440);g4.addColorStop(0,'rgba(0,0,0,0)');g4.addColorStop(1,c2);c.fillStyle=g4;quad(c,[[345,340],[762,340],[736,432],[315,432]]);c.fill();
+ // panneau de vitesse, clair au centre, coupé en biais, avec sa bande sombre
+ c.fillStyle=c2;quad(c,[[390,24],[408,24],[296,322],[278,322]]);c.fill();
+ const g=c.createRadialGradient(262,120,10,240,190,250);g.addColorStop(0,c1);g.addColorStop(.45,c1);g.addColorStop(1,c2);c.fillStyle=g;quad(c,[[62,84],[142,24],[392,24],[262,398],[72,398]]);c.fill();
+ // ceintures : témoin et places
+ {const x=96,y=222;c.fillStyle='#0b0e0b';c.beginPath();c.roundRect(x-13,y-29,26,58,9);c.fill();c.fillStyle='#2b312b';c.fillRect(x-9,y-17,18,8);const P=(dx,dy,ok,la)=>{c.fillStyle=la?(ok?'#5dff8f':'#ff3528'):'#8d968d';c.fillRect(x+dx-2.5,y+dy,5,5)};P(-5,-3,e.ceinture,1);P(5,-3,e.ceinturePass,0);for(const d of[-7,0,7])P(d,8,0,0);
+  if(!e.ceinture&&(e.vitesse<20||t%.8<.5)||demar)dessine(c,'ceinture',...VOYANTS.ceinture,36,e.vitesse>1&&!e.ceinture?'#ff3528':'#fff',8)}
+ // aides à la conduite et consigne
+ {const act=e.aideActive,col=e.aide=='off'?(eco?'#1b2a12':'rgba(255,255,255,.55)'):act?(e.aide=='limiteur'?'#ffd27a':'#aaffcf'):'#fff';dessine(c,'adas',168,136,32,eco?'#1b2a12':'rgba(255,255,255,.55)',7);dessine(c,e.aide=='off'?'regulateur':e.aide,206,136,34,col,7);N(228,147,e.consigne&&e.aide!='off'?e.consigne:'---',30,750,'left',col)}
  // vitesse
- N(382-(e.vitesse>=99.5?0:14),268,Math.round(e.vitesse),e.vitesse>=99.5?112:128,800,'right');N(318,308,'km/h',26,600);N(116,408,nom,27,700,'left',e.mode=='confort'?'#8fb6ff':'#fff');
- // rapport engagé, conseil de changement
- const rp=e.auto?e.rapportAuto:e.rapport==0?'N':e.rapport==7?'R':e.rapport;N(372,112,rp,62,800);if(e.conseil){const u=e.conseil>0;c.fillStyle='#4dff8a';quad(c,u?[[412,74],[430,100],[394,100]].map(([x,y])=>[x+6,y-8]):[[412,112],[430,86],[394,86]].map(([x,y])=>[x+6,y-2]));c.fill()}
- // limiteur ou régulateur, avec la consigne
- {const act=e.aideActive,col=e.aide=='off'?'rgba(255,255,255,.45)':act?(e.aide=='limiteur'?'#ffd27a':'#7dffb0'):'#fff';dessine(c,e.aide=='off'?'regulateur':e.aide,212,88,44,col,6);N(240,100,e.consigne&&e.aide!='off'?e.consigne:'---',36,700,'left',col)}
+ {const v=Math.round(e.vitesse),z=v>99?98:128;N(v>99?258:266,262,v,z,650,'center',enc);N(250,308,'km/h',23,600,'center',enc)}
  // panneau de limitation lu par la caméra
- c.lineWidth=3;if(e.limite){const vite=e.vitesse>e.limite+3&&t%1<.5;c.fillStyle='#fff';c.beginPath();c.arc(436,238,36,0,7);c.fill();c.strokeStyle='#e0202a';c.lineWidth=vite?14:9;c.beginPath();c.arc(436,238,31,0,7);c.stroke();N(436,251,e.limite,36,800,'center','#111')}
- else{c.fillStyle='#0a0d14';c.strokeStyle='#e8edf5';c.beginPath();c.arc(436,238,32,0,7);c.fill();c.stroke();N(436,246,'---',26,600)}
- // compte-tours en barres inclinées, ou jauge de l'hybride
- c.save();c.translate(496,256);
- if(e.auto){N(0,-74,'CHARGE',22,650,'left','#7dffb0');N(240,-74,'POWER',22,650,'right','#cfd8e6');const p=(e.contact==2?Math.max(-1,Math.min(1,(e.accL||0)/3)):0);for(let i=0;i<26;i++){const k=(i-8)/18,on=k<0?p<0&&k>=p*.45:p>0&&k<=p;c.fillStyle=on?(k<0?'#4dff8a':'#fff'):'#2a3342';c.save();c.translate(i*9.1,0);c.transform(1,0,-.36,1,0,0);c.fillRect(0,-52,5.8,46);c.restore()}if(prete)N(0,38,'READY',36,800,'left','#4dff8a');if(e.regime>300)N(130,37,'moteur en marche',19,550,'left','#cfd8e6')}
- else{const r=e.regime/1000,L=232/7;for(let i=0;i<42;i++){const v=i/6;c.save();c.translate(i*L/6,0);c.transform(1,0,-.36,1,0,0);const on=v<r-.02,gr=i%6==0;c.fillStyle=on?(v>=6?'#ff4438':'#fff'):v>=6?'#5a1a1c':v>=1.5&&v<2.5?'#1c6b3c':'#2a3342';c.fillRect(0,-54,on?5.6:gr?3:2,48);c.restore()}
-  for(let i=0;i<=7;i++)N(i*L-6,28,i,26,700,'center',i>=6?'#ff5a4a':'#fff');N(2*L+14,-66,'ECO',19,750,'center','#4dd884');N(236,60,'x1000 tr/min',19,550,'right','#b9c4d4')}
- c.restore();
- // consommation instantanée
- {const v=e.contact==2?(e.conso||0):0;N(832,262,v.toFixed(1).replace('.',','),38,750,'right');N(832,290,'L/100',19,550,'right','#cfd8e6');for(let i=0;i<=20;i++){const y=322-i*9.2,x=846+i*3.6;c.fillStyle=i<=v+.001&&e.contact==2?'#fff':'#46536b';c.fillRect(x,y,i%5?9:16,i%5?2.2:3.4);if(i%5==0)N(x+22,y+8,i,19,650,'left')}}
- // bas : carburant, autonomie, kilométrage, température
- const bas=e.carburant<.12;dessine(c,'carburant',150,452,42,bas||demar?'#ffb000':'#fff',6);c.fillStyle='#fff';quad(c,[[122,452],[131,445],[131,459]]);c.fill();for(let i=0;i<4;i++)for(let j=0;j<2;j++){const k=(i*2+j)/8;c.fillStyle=k<e.carburant?(i==0&&j==0?'#ff4a3d':'#fff'):'#333c48';c.save();c.transform(1,0,-.36,1,184+i*42+j*19,458);c.fillRect(0,-10,j?19:19.5,10);c.restore()}
- const au=String(Math.round(e.carburant*780));N(360,462,au,34,700,'left');N(364+c.measureText(au).width,462,'km',21,550,'left');
- N(700,462,Math.floor(e.km).toLocaleString('fr-FR').replace(/\u202f/g,' ')+' km',27,650,'right','#e3e9f2');N(520,462,(e.trajet||0).toFixed(1).replace('.',',')+' km',22,550,'center','#9fb0c8');
- dessine(c,'temp_eau',776,452,36,av0(e,'temp_eau')?'#ff3528':'#fff',7);for(let i=0;i<8;i++){c.fillStyle=i/8<(e.eau??.18)?'#fff':i>6?'#7a2020':'#333c48';c.save();c.transform(1,0,-.36,1,808+i*16,458);c.fillRect(0,-9,14,9);c.restore()}
- // témoins : pendant deux secondes à la mise du contact, tous s'allument
- const T=(k,col,on,z=46)=>{if(on||demar)dessine(c,k,...VOYANTS[k],z,col,7)},R='#ff3528',O='#ffa800',V='#2fe06a',B='#5aa0ff',av=e.avaries||{};
- if((e.detresse||e.cligno<0)&&blink||demar)dessine(c,'cligno_g',...VOYANTS.cligno_g,56,V);if((e.detresse||e.cligno>0)&&blink||demar)dessine(c,'cligno_d',...VOYANTS.cligno_d,56,V);
- T('stop',R,av.huile||av.temp_eau||av.frein||av.batterie);T('frein_p',R,e.freinPark);T('ceinture',R,!e.ceinture&&(e.vitesse<20||t%.8<.5));T('porte',R,e.porteOuverte);T('frein',R,av.frein);T('airbag',R,av.airbag);T('service',O,av.moteur||av.abs);T('autohold',e.tenu?V:'#e3e9f2',e.hold);
- T('moteur',O,av.moteur||e.contact==1);T('abs',O,av.abs);T('esp',O,av.esp);T('pneu',O,av.pneu);T('direction',R,av.direction);T('batterie',R,e.contact==1&&!e.auto||av.batterie);T('huile',R,e.contact==1&&!e.auto||av.huile);T('temp_eau',R,av.temp_eau);
- const pas=(k,col,on)=>{if(!on&&!demar)return;const[x,y]=VOYANTS[k];c.fillStyle='rgba(2,4,14,.72)';c.beginPath();c.roundRect(x-27,y-26,54,52,12);c.fill();dessine(c,k,x,y,42,col,7)};
- pas('position',V,e.position&&!e.feuxOn);pas('croisement',V,e.feuxOn);pas('route',B,e.route&&e.feuxOn||e.appel>t);pas('brouillard_ar',O,e.brouillardAr);pas('brouillard_av',V,e.mauvais);
- if(e.message&&t<e.message.fin){c.fillStyle='rgba(6,10,20,.96)';c.beginPath();c.roundRect(444,322,378,96,16);c.fill();c.strokeStyle=e.message.col||'#6d7c92';c.lineWidth=3;c.stroke();let x=464;if(e.message.ico){dessine(c,e.message.ico,494,370,54,e.message.col||'#fff',7);x=532}const L=e.message.txt.split('\n');L.forEach((l,i)=>{c.fillStyle='#fff';c.textAlign='left';c.font=F(650,27);c.fillText(l,x,370+9+(i-(L.length-1)/2)*32,808-x)})}
+ if(e.limite){const vite=e.vitesse>e.limite+3&&t%1<.5;c.fillStyle='#fff';c.beginPath();c.arc(392,222,29,0,7);c.fill();c.strokeStyle='#e0202a';c.lineWidth=vite?12:7;c.beginPath();c.arc(392,222,25,0,7);c.stroke();N(392,232,e.limite,29,800,'center','#111')}
+ else{c.fillStyle='#050708';c.strokeStyle='#8d979c';c.lineWidth=2;c.beginPath();c.arc(392,222,25,0,7);c.fill();c.stroke();c.fillStyle='#b9c3c8';for(const d of[-8,0,8])c.fillRect(390.5+d,220.5,3,3)}
+ if(demar){c.strokeStyle='#d8c23a';c.lineWidth=2.4;c.beginPath();c.arc(431,222,10,0,7);c.stroke();N(431,228,'!',17,800,'center','#d8c23a')}
+ // compte-tours : chiffres, filets inclinés, zone ECO verte, zone rouge
+ const x0=476,L=30;
+ if(e.auto){N(x0-4,176,'CHARGE',18,650,'left','#4dc48a');N(x0+212,176,'POWER',18,650,'right','#cfd8e6');const p=prete?Math.max(-1,Math.min(1,(e.accL||0)/3)):0;for(let i=0;i<24;i++){const k=(i-7)/17,on=k<0?p<0&&k>=p*.45:p>0&&k<=p;trait(c,x0+i*9,196,244,on?(k<0?'#4dff8a':'#fff'):'#37444a',5)}if(prete)N(x0-4,284,'READY',28,800,'left','#4dff8a');if(e.regime>300)N(x0+212,284,'moteur en marche',17,550,'right','#cfd8e6')}
+ else{const r=e.regime/1000;
+  if(r>.05)for(let i=0;i<r*8;i++)trait(c,x0+i*L/8,206,246,i>=48?'#ff4438':i>=12&&i<20?'#62e0a0':'#e9eff2',2.6);
+  trait(c,x0,196,246,'#7d888d',1.6);for(const v of[1.5,2.5])trait(c,x0+v*L+12,194,290,'#2f9c74',2.6);for(const v of[6,7])trait(c,x0+v*L,196,246,'#d42a22',2.8);
+  for(let i=0;i<=7;i++){if(i<6)c.fillStyle='#9aa5aa',c.fillRect(x0+i*L+10,243,3,3);N(x0+i*L-4,274,i,21,650,'center',i>=6?'#e2322a':'#eef2f4')}
+  N(x0+3.4*L,182,'ECO',20,600,'center','#2f9c74');N(x0+5.4*L,310,'x1000',19,550,'center','#7d888d')}
+ // rapport engagé, conseil de changement, consommation : au-dessus, une fois le moteur en marche
+ if(prete||e.rapport){const rp=e.auto?e.rapportAuto:e.rapport==0?'N':e.rapport==7?'R':e.rapport;N(560,118,rp,64,750);if(e.conseil){const u=e.conseil>0;c.fillStyle='#4dff8a';quad(c,u?[[612,74],[630,102],[594,102]]:[[612,110],[630,82],[594,82]]);c.fill()}}
+ if(prete){N(866,132,(e.conso||0).toFixed(1).replace('.',','),30,650,'right');N(872,132,'L/100',18,500,'left','#8d979c')}
+ // compteurs kilométriques
+ N(860,204,Math.floor(e.km),30,600,'right','#eef2f4');N(867,204,'km',21,500,'left','#8d979c');N(838,266,(e.trajet||0).toFixed(1),30,600,'right','#eef2f4');N(845,266,'km',21,500,'left','#8d979c');
+ c.save();c.translate(878,240);c.scale(.68,.62);c.strokeStyle='#8d979c';c.lineWidth=2.6;c.lineJoin='round';c.stroke(new Path2D('M4 40Q2 28 10 24L30 20Q42 6 58 5H84Q104 6 116 20Q124 24 122 40H112M94 40H36M18 40H4M18 40a9 9 0 1 0 18 0a9 9 0 1 0-18 0M94 40a9 9 0 1 0 18 0a9 9 0 1 0-18 0M34 20H108M70 6V20'));c.restore();
+ // carburant et température
+ const bas=e.carburant<.12;dessine(c,'carburant',...VOYANTS.carburant,32,bas||demar?'#e8d23a':'#eef2f4',7);c.fillStyle=bas||demar?'#e8d23a':'#eef2f4';quad(c,[[149,417],[156,422],[149,427]]);c.fill();jauge(c,166,424,4,26,e.carburant,0);
+ {const au=String(Math.round(e.carburant*780));N(290,432,au,26,600,'left');N(294+c.measureText(au).width,432,'km',19,500,'left','#8d979c')}
+ dessine(c,'temp_eau',...VOYANTS.temp_eau,34,av.temp_eau||demar?'#ff3528':prete&&(e.eau??.18)<.3?'#5aa0ff':'#eef2f4',7);jauge(c,750,424,4,26,e.eau??.18,3);
+ // témoins : à la mise du contact, tous s'allument
+ const T=(k,col,on,z=32)=>{if(on||demar)dessine(c,k,...VOYANTS[k],z,col,7)},R='#ff3528',O='#ecd23c',G='#2fe06a',B='#5aa0ff';
+ if((e.detresse||e.cligno<0)&&blink||demar)dessine(c,'cligno_g',...VOYANTS.cligno_g,46,G);if((e.detresse||e.cligno>0)&&blink||demar)dessine(c,'cligno_d',...VOYANTS.cligno_d,46,G);
+ T('alerte',R,av.huile||av.temp_eau||av.frein||av.batterie,36);T('frein_p',R,e.freinPark,38);T('porte',R,e.porteOuverte,36);T('autohold',e.tenu?G:'#e3e9f2',e.hold,38);T('airbag','#ffa22a',av.airbag,38);
+ if(av.moteur||av.abs||demar){const[x,y]=VOYANTS.service;c.fillStyle='#0b0e06';c.strokeStyle=O;c.lineWidth=2.4;c.beginPath();c.roundRect(x-21,y-14,42,28,6);c.fill();c.stroke();dessine(c,'service',x,y,26,O,8)}
+ for(const k of['abs','esp','esp_off','collision','freinage_off','veille_off','pneu','attention','voie_off','moteur']){if(!(demar||av[k]||k=='moteur'&&e.contact==1))continue;const[x,y]=VOYANTS[k];c.fillStyle='rgba(6,12,4,.62)';c.beginPath();c.roundRect(x-15,y-16,30,32,7);c.fill();dessine(c,k,x,y,30,O,7)}
+ T('huile',R,e.contact==1&&!e.auto||av.huile,36);T('frein',R,av.frein,36);T('direction',R,av.direction,34);T('batterie',R,e.contact==1&&!e.auto||av.batterie,34);T('stop',R,av.huile||av.temp_eau||av.frein||av.batterie,46);
+ T('position',G,e.position&&!e.feuxOn,38);T('croisement',G,e.feuxOn,38);T('route',B,e.route&&e.feuxOn||e.appel>t,38);T('brouillard_ar',O,e.brouillardAr,38);T('brouillard_av',G,e.mauvais,38);
+ if(e.message&&t<e.message.fin){c.fillStyle='rgba(6,10,20,.97)';c.beginPath();c.roundRect(440,322,274,92,14);c.fill();c.strokeStyle=e.message.col||'#6d7c92';c.lineWidth=3;c.stroke();let x=456;if(e.message.ico){dessine(c,e.message.ico,480,368,46,e.message.col||'#fff',7);x=514}const Z=e.message.txt.split('\n');Z.forEach((l,i)=>{c.fillStyle='#fff';c.textAlign='left';c.font=F(650,24);c.fillText(l,x,368+8+(i-(Z.length-1)/2)*29,704-x)})}
 }
 const av0=(e,k)=>(e.avaries||{})[k];
 export const ZONES=[];

@@ -165,3 +165,9 @@ acces_ampoule_av_g
 bequille
 etiquette_pression
 banquette
+verin_corps_g
+verin_corps_d
+verin_tige_g
+verin_tige_d
+cordon_g
+cordon_d

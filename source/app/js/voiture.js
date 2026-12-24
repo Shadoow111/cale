@@ -9,7 +9,7 @@ import {Lots} from './lots.js'; import {computeBoundsTree,acceleratedRaycast} fr
 import {son} from './sons.js'; import {simule,cligno,allume} from './simu.js';
 
 const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),Z=new T.Vector3(0,0,1),q=new T.Quaternion();
-export const ETAT0=()=>({contact:0,tContact:-9,mode:'confort',vitesse:0,regime:0,rapport:0,rapportAuto:'P',auto:false,feux:'auto',feuxOn:false,position:false,route:false,appel:-9,brouillardAr:false,mauvais:false,
+export const ETAT0=()=>({contact:0,tContact:-9,mode:'eco',vitesse:0,regime:0,rapport:0,rapportAuto:'P',auto:false,feux:'auto',feuxOn:false,position:false,route:false,appel:-9,brouillardAr:false,mauvais:false,
  cligno:0,detresse:false,essuie:0,essuieAr:0,lave:-9,laveAr:-9,essuieArAuto:true,porteOuverte:false,reveil:true,ceinture:false,ceinturePass:false,freinPark:true,hold:false,verrou:false,aide:'off',aideActive:false,consigne:0,carburant:.62,km:4837,tExt:12,
  volume:8,page:'accueil',temp:21,vent:2,ac:true,autoClim:true,recyclage:false,acMax:false,degivreAr:false,voirClair:false,repartition:0,hauteur:0,rheostat:3,nuit:false,embrayage:false,frein:false,accel:false,airbagPass:true,avaries:{},message:null,liseuseG:false,liseuseD:false,volantA:0,v:0,tCligno:0,finCligno:0,levG:0,levD:0,tireG:0,tireD:0,essuieUn:-9,piste:false,plan:null,pose:{x:0,z:0,h:0},limite:0,trajet:0,conso:0,eau:.18,conseil:0,tenu:false,tientVolant:false});
 
@@ -39,6 +39,10 @@ export class Voiture{
   // index spatial par pièce : toucher et points masqués presque gratuits
   R.traverse(o=>{if(o.isMesh){if(!o.geometry.boundsTree){o.geometry.index=o.geometry.index.clone();computeBoundsTree.call(o.geometry)}o.raycast=acceleratedRaycast}});
   this.lots=new Lots(this.scene,R);return this}
+ // vérins du hayon et cordons de la plage : tendus entre leurs deux attaches
+ liens(){const H=this.n.hayon,I=this.n.tablette;if(!H||!this.n.verin_tige_g)return;const s=this.anim.hay+9*(this.anim.tab||0);if(s===this.sLien)return;this.sLien=s;H.updateWorldMatrix(true,false);I.updateWorldMatrix(true,false);
+  const A=new T.Vector3(),B=new T.Vector3(),D=new T.Vector3(),pose=(n,a,l)=>{const o=this.n[n];o.parent.updateWorldMatrix(true,false);o.position.copy(o.parent.worldToLocal(D.copy(a)));o.quaternion.setFromUnitVectors(Y,B.clone().sub(A).normalize());o.scale.set(1,l,1)};
+  for(const[c,x]of[['g',-1],['d',1]]){H.localToWorld(A.set(.585*x,-.205,.235));B.set(.625*x,.90,1.66);const l=A.distanceTo(B);pose('verin_tige_'+c,A,l);pose('verin_corps_'+c,A,Math.min(.27,l-.01));H.localToWorld(A.set(.52*x,-.30,.415));I.localToWorld(B.set(.52*x,.014,.585));pose('cordon_'+c,A,A.distanceTo(B))}}
  rot(nom,axe,a){const o=this.n[nom];if(o)o.quaternion.copy(o.userData.q0).multiply(q.setFromAxisAngle(axe,a))}
  dep(nom,x,y,z){const o=this.n[nom];if(o)o.position.set(o.userData.p0.x+x,o.userData.p0.y+y,o.userData.p0.z+z)}
  vers(k,v,vit=5,dt=0){let a=this.anim[k];if(a===undefined)a=this.anim[k]=v;const d=v-a;a=Math.abs(d)<1e-4?v:a+d*Math.min(1,dt*vit);return this.anim[k]=a}
@@ -117,7 +121,7 @@ export class Voiture{
    case'bouton_sos':son('sos');return'Appel d’urgence : 3 secondes d’appui ou 5 pressions pour joindre les secours. Rien n’est composé ici';
    case'liseuse_g':e.liseuseG=!e.liseuseG;return'Liseuse gauche'; case'liseuse_d':e.liseuseD=!e.liseuseD;return'Liseuse droite';
    case'paresoleil_g':case'paresoleil_d':this.ouvre(n);return on(o[n],'Pare-soleil abaissé','Pare-soleil relevé');
-   case'accoudoir':this.ouvre('accoudoir');return on(o.accoudoir,'Accoudoir relevé : rangement','Accoudoir baissé'); case'tablette':this.ouvre('tablette');return'Tablette de coffre';
+   case'accoudoir':this.ouvre('accoudoir');return on(o.accoudoir,'Accoudoir relevé : rangement','Accoudoir baissé'); case'tablette':this.ouvre('tablette');return on(!o.tablette,'Plage arrière relevée par ses cordons','Plage arrière à plat');
    case'bouchon_huile':case'jauge_huile':case'jauge_tige':case'liquide_refroidissement':case'lave_glace':case'liquide_frein':{const k=n=='jauge_tige'?'jauge_huile':n;this.ouvre(k);return({bouchon_huile:['Bouchon de remplissage d’huile retiré','Bouchon d’huile revissé'],jauge_huile:['Jauge tirée : essuie, replonge à fond, ressors et lis entre mini et maxi','Jauge remise en place'],liquide_refroidissement:['Bouchon ouvert : seulement moteur froid','Bouchon refermé'],lave_glace:['Bouchon du lave-glace ouvert','Bouchon du lave-glace refermé'],liquide_frein:['Bouchon ouvert : complément réservé à un professionnel','Bouchon refermé']})[k][o[k]?0:1]}
    case'aerateur_g':case'aerateur_d':case'aerateur_cg':case'aerateur_cd':this.ouvre(n);return on(o[n],'Aérateur orienté vers le bas','Aérateur droit');
    case'securite_enfant_g':case'securite_enfant_d':this.ouvre(n);return on(o[n],'Sécurité enfants mise : la porte ne s’ouvre plus que de l’extérieur','Sécurité enfants retirée');
@@ -148,7 +152,7 @@ export class Voiture{
    this.rot('securite_enfant_'+s,X,.8*V('se'+s,b('securite_enfant_'+s)));this.rot('paresoleil_'+s,X,1.5*V('ps'+s,b('paresoleil_'+s)));this.n['bg']}
   this.rot('hayon',X,-1.28*V('hay',b('hayon'),3));const cp=V('cap',b('capot'),3);this.rot('capot',X,.80*cp+(o.decroche&&!o.capot?.018:0));this.rot('tirette_capot',X,-.62*V('tir',t<(this.tTir||0)?1:0,9));this.rot('bequille',Z,-1.02*cp);this.rot('languette_capot',Y,.25*V('lan',o.capot?1:0));
   this.rot('trappe',Y,2.0*V('tra',b('trappe')));const bo=V('bou',b('bouchon'));this.rot('bouchon_carburant',X,2.4*Math.min(1,bo*2));this.dep('bouchon_carburant',.12*bo,-.05*bo,0);
-  this.rot('boite_gants',X,.85*V('bg',b('gants')));this.rot('bg_palette',X,-.3*V('bgp',b('gants')));this.rot('accoudoir',X,1.15*V('acc',b('accoudoir')));this.rot('tablette',X,-.9*V('tab',b('tablette')||b('hayon')*0));
+  this.rot('boite_gants',X,.85*V('bg',b('gants')));this.rot('bg_palette',X,-.3*V('bgp',b('gants')));this.rot('accoudoir',X,1.15*V('acc',b('accoudoir')));this.rot('tablette',X,-.50*this.anim.hay*(1-V('tab',b('tablette'))));this.liens();
   for(const k of['g','d','cg','cd'])this.rot(`aerateur_${k}_lames`,X,.32*V('ae'+k,b('aerateur_'+k)));
   this.rot('airbag_verrou',Z,V('abv',e.airbagPass?-1.05:1.05));
   // poste

@@ -1,12 +1,12 @@
 {
- "version": 5,
- "octets": 4785204,
- "sha256": "f3420c7173a6b748d7ca2fbf4633343cd1f54812c461a44acb557ebe30abd8c6",
+ "version": 6,
+ "octets": 4830260,
+ "sha256": "6775c6d6f25c98ea640612103fb5c51902241720ef7274f04866a6eed796e984",
  "nouveautes": [
-  "Boutons pour s'approcher du volant, des commodos, des pédales",
-  "La caméra ne traverse plus les sièges ni la planche de bord",
-  "Manette du capot, porte-gobelets et prise 12 V refaits",
-  "Questions relues, couleurs des réglages corrigées",
-  "Partage de l'appli et protections renforcées"
+  "Mode Conduire : la voiture démarre enfin, même à un seul doigt",
+  "La prochaine commande à toucher est entourée en jaune",
+  "Tableau de bord refait d'après une vraie Clio 6, avec 7 témoins de plus",
+  "Manette du capot au bon endroit, encastrée dans le montant",
+  "Coffre, hayon et plage arrière refaits"
  ]
 }

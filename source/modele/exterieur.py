@@ -87,7 +87,7 @@ def construire_ext(racine):
     vr=[(-.345,1.018),(-.392,1.335),(-.60,1.318),(-.76,1.296),(-.90,1.262),(-1.000,1.228),(-.985,1.095)]
     pr=[(-1.040,1.108),(-1.055,1.205),(-1.155,1.145),(-1.165,1.128)]
     pbe=[(0,hv(.015)),(hu(3.0),hv(.015)),(hu(3.12),hv(.5)),(hu(3.1),hv(.965)),(0,hv(.965))]; pbi=[(0,hv(.075)),(hu(2.75),hv(.075)),(hu(2.86),hv(.5)),(hu(2.8),hv(.92)),(0,hv(.92))]
-    lue=[(hu(12),hv(.03)),(hu(9.62),hv(.03)),(hu(9.62),hv(.5)),(hu(9.75),hv(.97)),(hu(12),hv(.97))]; lui=[(hu(12),hv(.10)),(hu(10.05),hv(.10)),(hu(10.15),hv(.5)),(hu(10.3),hv(.90)),(hu(12),hv(.90))]
+    lue=[(hu(12),hv(-.08)),(hu(9.62),hv(-.08)),(hu(9.62),hv(.5)),(hu(9.75),hv(.97)),(hu(12),hv(.97))]; lui=[(hu(12),hv(.10)),(hu(10.05),hv(.10)),(hu(10.15),hv(.5)),(hu(10.3),hv(.90)),(hu(12),hv(.90))]
     PH=[('pb',pbi),('pbn',pbe),('lu',lui),('lun',lue),('vit_av',g(HS,va)),('vit_tri',g(HS,vt)),('vit_ar',g(HS,vr)),('poign_ar',g(HS,pr)),('cadre_av',g(HS,DLO1)),('cadre_ar',g(HS,DLO2)),('dlo3',g(HS,DLO3)),('dlo0',g(HS,DLO0))]
     DH=decoupe(H,PH,.030)
     vide=[]
@@ -170,11 +170,10 @@ def construire_ext(racine):
         a=abs(x)/.575; yf=-1.10-.035*a**2; yr=-1.505+.075*a**2.5; zf=float(T_.z(np.array([min(abs(x),.56)]),np.array([yf]))[0])-.03*max(0,a-.92)/.08; zr=1.340-.038*a**2.2
         S.append([(x,yf,zf-.006),(x,yf-.02,zf+.0035),(x,(yf+yr)/2,(zf+zr)/2+.010),(x,yr+.02,zr+.004),(x,yr,zr-.002),(x,yr+.004,zr-.014),(x,yr+.10,zr-.022),(x,yf-.05,zf-.03)])
     grille('becquet',np.array(S)-np.array(N['hayon'].location),'noir_laque',N['hayon'],ferme_v=True,bouchons=True,angle=35)
-    for x in (1,-1):
-        V=[(.570,-1.17,1.338),(.572,-1.42,1.300),(.588,-1.455,1.20),(.628,-1.56,1.115),(.645,-1.50,1.125),(.612,-1.34,1.225)]
-        V=[np.array([a*x,b,c])-np.array(N['hayon'].location) for a,b,c in V]; W=[v+np.array([.012*x,-.004,.006]) for v in V]
-        n=6;F=[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(n)]
-        o=objet('aileron',V+W,F,'noir_laque',N['hayon']);bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(o.data);bm.free();biseau(o,.004,2)
+    # joint de caoutchouc tout autour de l'ouverture du coffre
+    def suit(S,L): L=np.array(L); return list(S.points(L[:,0],L[:,1])-S.normales(L[:,0],L[:,1])*.016)
+    j_bas=suit(B,g(R_,[(0.0005,.668),(.15,.668),(.30,.668),(.45,.668),(.592,.668),(.648,.708),(.676,.80),(.670,.90),(.664,.975)])); j_cote=suit(H,[(hu(9.56),hv(t)) for t in np.linspace(.03,.93,9)]); j_haut=suit(H,[(hu(a),hv(.985)) for a in (9.75,10.2,10.7,11.2,11.7,12)])
+    P=np.array(j_bas+j_cote+j_haut); P=np.vstack([P,(P*[-1,1,1])[::-1][1:-1]]); tube('joint_coffre',P,.0085,'caoutchouc',X,n=8,ferme=True,lissage=3)
     c=N['hayon'].location
     boite('feu_stop3',(.30,.006,.010),(0,-1.478-c[1],1.325-c[2]),'feu_stop3',N['hayon'],r=.002)
     # antenne requin

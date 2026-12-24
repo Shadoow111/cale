@@ -99,11 +99,17 @@ def planche(I):
     c=noeud('platine_gauche',p,(-.612,.560,.806),(-.30,0,.05)); boite('plg',(.150,.016,.034),(0,.006,0),'noir_laque',c,r=.004); boite('plg2',(.150,.014,.004),(0,.001,.019),'chrome_brosse',c,r=.001)
     for i,(n,k) in enumerate((('touche_mysafety','mysafety'),('touche_rheostat','rheostat'),('touche_hauteur_feux','hauteur_feux'))):
         b=noeud(n,c,(-.045+i*.044,-.002,-.001)); boite('t',(.040,.007,.025),(0,-.002,0),'plastique',b,r=.002); icone('i',k,.021,(0,-.0058,0),b)
-    # manette d'ouverture du capot : longue poignée étroite qui pend sous la planche, à gauche, évasée en haut (notice Renault, « Capot moteur »)
-    h=noeud('tirette_capot',p,(-.622,.492,.548),(-.06,0,.10)); S=[]
-    for z,g,d,av,ar in ((.012,-.0150,.0215,-.006,.020),(0,-.0150,.0210,-.009,.018),(-.012,-.0145,.0170,-.0105,.015),(-.026,-.0140,.0132,-.0095,.011),(-.050,-.0135,.0122,-.0072,.007),(-.078,-.0135,.0122,-.0066,.005),(-.096,-.0135,.0122,-.0082,.005),(-.106,-.0130,.0118,-.0108,.004),(-.111,-.0110,.0100,-.0095,.001)):
-        r=.0035; S.append([(g,ar,z),(g,av+r,z),(g+r*.3,av+r*.3,z),(g+r,av,z),(d-r,av,z),(d-r*.3,av+r*.3,z),(d,av+r,z),(d,ar,z)])
-    grille('tc',S,'plastique',h,ferme_v=True,bouchons=True,angle=50); icone('i_capot','capot',.019,(-.0006,-.0083,-.064),h,(.02,0,0))
+    # montants au pied de la planche ; à gauche, la manette du capot, encastrée debout près des pédales (photos d'une Clio 6)
+    for x in (-1,1):
+        f=noeud('montant_pied_'+('g' if x<0 else 'd'),p,(.7025*x,.535,.492),(0,0,-.990*x)); L=(lambda n,t,l,**k: boite(n,t,(l[0]*-x,l[1],l[2]),'plastique_grain',f,**k))
+        if x>0: L('mp',(.158,.014,.44),(0,.007,0),r=.004)
+        else:
+            L('mp_a',(.097,.014,.44),(-.0305,.007,0),r=.003); L('mp_b',(.021,.014,.44),(.0685,.007,0),r=.003); L('mp_h',(.044,.014,.110),(.038,.007,.165),r=.002); L('mp_c',(.044,.014,.162),(.038,.007,-.139),r=.002); boite('mp_f',(.046,.003,.180),(.038,.026,.026),'noir_mat',f,r=0)
+            for a,b,c_,d in ((.004,.180,.0160,.026),(.004,.180,.0600,.026)): boite('mp_j',(a,.016,b),(c_,.017,d),'noir_mat',f,r=0)
+            for z in (.110,-.060): boite('mp_j',(.044,.016,.004),(.038,.017,z),'noir_mat',f,r=0)
+            h=noeud('tirette_capot',f,(.038,.010,.100)); prisme('tc',[(-.006,.004),(.015,.004),(.015,-.150),(-.017,-.150),(-.017,-.122),(-.006,-.108)],.015,'plastique',h,Matrix.Translation((0,.006,0)),r=.0035,seg=3); icone('i_capot','capot',.017,(.0045,-.0093,-.060),h)
+        boite('mp_int',(.012,.34,.44),(.652*x,.755,.485),'plastique_grain',p,r=.003)
+    bandeau_x('trappe_fusibles','bas',-.600,-.340,'plastique_grain',p,8,sel=(2,6),dec=.0035)
     boite('tc_axe',(.052,.030,.016),(.003,.012,.012),'plastique_grain',h,r=.004)
     # console basse
     S=[]
@@ -435,7 +441,13 @@ def habillage(I,X,D,DH,T_,pt_toit,N,Bs,Hs,S_):
     for x in (-1,1):
         S=[[(x*(.56+.05*t),y,.55),(x*(.60+.04*t),y,.75),(x*(.655),y,.98),(x*.665,y,1.06)] for y,t in ((-1.02,1),(-1.2,.2),(-1.45,.2),(-1.70,.8),(-1.83,.7))]; grille('coffre_f',S,'moquette',h,angle=60)
     boite('seuil_coffre',(1.10,.07,.12),(0,-1.862,.615),'plastique_grain',h,r=.015)
-    t=noeud('tablette',h,(0,-1.09,1.045),(.03,0,0)); boite('tab',(1.12,.50,.014),(0,-.27,0),'moquette',t,r=.004)
+    t=noeud('tablette',h,(0,-1.09,1.045),(.03,0,0)); CT=lambda e,z:[(-a,b) for a,b in ((.632-e,e),(.640-e,.30),(.628-e,.54),(.600-e,.605-e),(.545-e,.640-e))]; TX=lambda z:Matrix.Translation((0,0,z))@Matrix.Rotation(math.pi/2,4,'X')
+    def plateau(nom,e,ep,m,z): D_=CT(e,z); prisme(nom,D_+[(-a,b) for a,b in D_[::-1]],ep,m,t,TX(z),r=.003)
+    plateau('tab_b',0,.012,'plastique_grain',0); plateau('tab',.018,.006,'moquette',.006)
+    for x in (-1,1): boite('tab_appui',(.034,.50,.022),(.650*x,-1.36,1.008),'plastique_grain',h,r=.004); tour('tab_pion',[(0,.014),(.007,.013),(.008,0)],'noir_mat',t,n=16,loc=(.52*x,-.585,.003))
+    # vérins et cordons : longueur 1, placés entre leurs deux attaches par l'appli (voiture.js)
+    for s_ in 'gd':
+        for n,r_,m_ in (('verin_corps_',.0095,'noir_laque'),('verin_tige_',.0045,'chrome'),('cordon_',.0016,'noir_mat')): v=noeud(n+s_,I,(0,0,-6)); tube(n,[(0,0,0),(0,0,1)],r_,m_,v,n=10)
     # triangle et trousse
     t=noeud('triangle',h,(-.22,-1.50,.585)); boite('tri_b',(.45,.075,.055),(0,0,0),'rouge_plastique',t,r=.008); icone('tri_i','triangle_txt',(.16,.045),(0,-.0382,0),t); 
     for q in (-1,1): boite('tri_r',(.10,.002,.030),(.15*q,-.0382,0),'catadioptre',t,r=0)
