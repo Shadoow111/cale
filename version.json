@@ -1,12 +1,12 @@
 {
- "version": 4,
- "octets": 4768820,
- "sha256": "8a507cc6a756bffa1de5f381b3ea24f1ea771a202797e28fca24c780d69a2611",
+ "version": 5,
+ "octets": 4785204,
+ "sha256": "f3420c7173a6b748d7ca2fbf4633343cd1f54812c461a44acb557ebe30abd8c6",
  "nouveautes": [
-  "Mode Conduire : embrayage, vitesses, volant et piste",
-  "Clignotants, phares et essuie-glaces se manœuvrent au doigt",
-  "Tableau de bord refait comme sur la vraie voiture",
-  "Nouveau nom, nouveau logo",
-  "Mises à jour depuis l'appli"
+  "Boutons pour s'approcher du volant, des commodos, des pédales",
+  "La caméra ne traverse plus les sièges ni la planche de bord",
+  "Manette du capot, porte-gobelets et prise 12 V refaits",
+  "Questions relues, couleurs des réglages corrigées",
+  "Partage de l'appli et protections renforcées"
  ]
 }

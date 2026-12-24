@@ -1,0 +1,23 @@
+# Essai de l'appli dans un émulateur : installation, ouverture, navigation dans les onglets, paysage. Lancement manuel seulement.
+name: Essai de l'appli
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parcours: [pages, conduite, maj]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Émulateur et essai
+        run: pip install -q --break-system-packages pillow && bash android/essai.sh ${{ matrix.parcours }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-${{ matrix.parcours }}
+          path: captures
+          retention-days: 3

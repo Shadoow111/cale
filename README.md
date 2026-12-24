@@ -6,4 +6,18 @@ Appli Android pour réviser le permis de conduire : une Clio en 3D aux commandes
 
 Télécharge le fichier depuis ton téléphone, ouvre-le, et autorise l'installation si Android le demande. Ensuite, l'appli trouve elle-même les nouvelles versions ici et propose de les installer. Tes résultats sont gardés.
 
+## Gratuit et à partager
+
+Pas de publicité, pas de compte, pas de statistiques. Pour la donner à quelqu'un : Réglages, Partager Calé, ou envoie le lien de la page.
+
+- Les résultats restent sur le téléphone. L'appli ne contacte que cette page GitHub, pour chercher une nouvelle version.
+- Permissions : internet et état du réseau (mise à jour), installation d'applis (poser la mise à jour, toujours avec ton accord).
+- Chaque version est signée, et l'appli vérifie l'empreinte du fichier avant de proposer l'installation. Empreinte du certificat (SHA-256) : `8030038171c0220d1e28629a4e15678c3a99dabdc72150e4ec9abf4bee0d290a`
+
+Une question te semble fausse ou une commande ne marche pas ? [Signale-le ici](https://github.com/Shadoow111/permis-clio/issues).
+
+## Code source
+
+Il est dans le dossier [source](source) : l'appli (`app`), la voiture en 3D dessinée par programme (`modele`), la partie Android (`android`) et les essais automatiques (`outils`). Les panneaux viennent de Wikimedia Commons, auteurs et licences dans `source/app/data/credits.json`.
+
 Projet personnel, sans lien avec Renault ni avec l'administration.

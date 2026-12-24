@@ -1,0 +1,223 @@
+# theme[;image]|question|+bonne|-fausse|...|explication
+# L circulation, C conducteur, R route, U usagers, D réglementation, S secours, Q quitter/prendre le véhicule, M mécanique, P sécurité, E environnement
+L|En l'absence de toute signalisation à une intersection, je dois céder le passage :|+aux véhicules venant de ma droite|-aux véhicules venant de ma gauche|-aux véhicules les plus gros|Sans panneau ni feu, c'est la priorité à droite qui s'applique, en ville comme sur route.
+L;x:toi=S>N,rouge=E>O|Aucun panneau. Qui passe en premier ?|+La voiture rouge|-Moi|La voiture rouge vient de ma droite : je lui cède le passage.
+L;x:toi=S>N,rouge=O>E|Aucun panneau. Qui passe en premier ?|+Moi|-La voiture rouge|Je viens de la droite de la voiture rouge : elle me cède le passage. Je reste prudent, elle peut m'avoir oublié.
+L;x:toi=S>O,rouge=N>S|Aucun panneau, je tourne à gauche. Je passe :|+après la voiture rouge|-avant la voiture rouge|En tournant à gauche, je coupe la route de ceux qui arrivent en face : je leur cède le passage.
+L;x:toi=S>N,rouge=E>O,p=stop|Je suis au stop. Que dois-je faire ?|+Marquer l'arrêt, roues immobiles|+Céder le passage des deux côtés|-Ralentir et passer si c'est libre|L'arrêt est obligatoire même si personne n'arrive. Sinon : 135 € et 4 points.
+L;x:toi=S>N,rouge=O>E,p=cedez|Au cédez-le-passage, je dois :|+céder le passage à la voiture rouge|-forcément m'arrêter|-passer, elle vient de gauche|Je cède à gauche et à droite. L'arrêt n'est obligatoire que si quelqu'un arrive.
+L;x:toi=S>N,rouge=E>O,p=prio|Panneau de route prioritaire de mon côté. La voiture rouge :|+doit me céder le passage|-passe avant moi car elle vient de droite|Le losange jaune me donne la priorité à toutes les intersections, jusqu'au panneau de fin.
+L;g:toi=S>N,rouge=O|J'arrive à ce carrefour à sens giratoire avec cédez-le-passage. Je dois :|+céder le passage à la voiture rouge déjà engagée|-passer, je viens de sa droite|Au carrefour à sens giratoire, ceux qui sont sur l'anneau sont prioritaires.
+L;g:toi=S>E,rouge=O|Je prends la première sortie. J'indique mon intention :|+clignotant droit dès l'entrée|-clignotant gauche à l'entrée|-pas de clignotant|Première sortie à droite : clignotant droit dès l'approche, et voie de droite.
+L;g:toi=S>O,rouge=N|Je sors à gauche au giratoire. À l'entrée, je mets :|+le clignotant gauche|-le clignotant droit|-les feux de détresse|Clignotant gauche en entrant, je serre à gauche, puis clignotant droit juste avant de sortir.
+L|Au feu orange fixe, je dois :|+m'arrêter, sauf si je ne peux plus le faire en sécurité|-accélérer pour passer|-continuer normalement|L'orange annonce le rouge : on s'arrête, sauf si freiner serait dangereux.
+L|Au feu orange clignotant, je :|+ralentis|+respecte les panneaux ou la priorité à droite|-m'arrête obligatoirement|Le feu est en panne ou neutralisé : on applique les panneaux, sinon la priorité à droite.
+L|Le feu passe au vert mais l'intersection est bouchée. Je :|+reste avant le carrefour|-m'avance au milieu|-klaxonne|On ne s'engage jamais dans une intersection si on risque d'y rester bloqué.
+L|Un agent de police est face à moi, bras levés, et un feu est vert. Je :|+m'arrête|-passe, le feu est vert|Les gestes de l'agent passent avant les feux, les panneaux et les règles de priorité.
+L|L'agent est de profil. Je peux :|+passer|-seulement tourner à droite|-rester arrêté|Agent de face ou de dos : arrêt. Agent de profil : passage autorisé.
+L|Un bus à l'arrêt en agglomération met son clignotant pour repartir. Je :|+ralentis ou m'arrête pour le laisser partir|-accélère pour passer avant|En agglomération, on doit faciliter le départ des bus.
+L|Un tramway arrive à une intersection sans feu. Qui est prioritaire ?|+Le tramway|-Celui qui vient de droite|-Moi si je suis sur la voie principale|Le tramway est toujours prioritaire, sauf si un feu ou un agent l'arrête. Il freine très lentement.
+L|Une ambulance arrive avec gyrophare bleu et sirène à deux tons. Je :|+facilite son passage en me rangeant|-garde ma vitesse|-passe au feu rouge pour la laisser passer|Je me serre sur le côté, sans créer de danger ni franchir un feu rouge.
+L|Pour dépasser, je dois :|+vérifier rétroviseurs et angle mort|+mettre mon clignotant|-klaxonner à chaque fois|-coller le véhicule à dépasser|On contrôle, on signale, on se déporte assez tôt, et on se rabat quand on voit le véhicule dans le rétroviseur intérieur.
+L|Je suis en train d'être dépassé. Je dois :|+serrer à droite|+ne pas accélérer|-accélérer un peu|Accélérer pendant qu'on est dépassé est interdit et dangereux.
+L|Le dépassement se fait par la droite quand :|+le véhicule devant indique qu'il tourne à gauche et qu'il y a la place|-il roule trop lentement|-je suis pressé|On dépasse par la gauche. L'exception : un véhicule qui a signalé qu'il tourne à gauche.
+L|Pour dépasser un cycliste en agglomération, je laisse au moins :|+1 mètre|-50 centimètres|-80 centimètres|1 mètre en agglomération, 1,50 mètre hors agglomération. On peut franchir une ligne continue si la visibilité est bonne.
+L|Hors agglomération, pour dépasser un cycliste, je laisse au moins :|+1,50 mètre|-1 mètre|-70 centimètres|1,50 mètre hors agglomération, 1 mètre en agglomération.
+L|Au sommet d'une côte, sur une route à double sens sans visibilité :|+le dépassement est interdit|-je dépasse si je roule vite|-je dépasse en klaxonnant|Sans visibilité suffisante (virage, sommet de côte), on ne dépasse pas, sauf si la voie de gauche est réservée à notre sens.
+L|Le croisement est difficile dans une forte pente. En principe, qui s'arrête en premier ?|+Celui qui descend|-Celui qui monte|-Le plus rapide|Celui qui descend s'arrête, car redémarrer en montée est plus difficile. Entre deux types différents, le véhicule le plus maniable recule.
+L|Sur autoroute, je roule normalement :|+sur la voie de droite|-sur la voie du milieu|-sur la voie la moins chargée|On circule à droite. Les autres voies servent à dépasser.
+L|Pour m'insérer sur une autoroute, je :|+accélère sur la voie d'insertion|+cède le passage aux véhicules déjà sur l'autoroute|-m'arrête au début de la voie|On prend la vitesse du trafic sur la voie d'insertion, clignotant à gauche, et on contrôle l'angle mort.
+L|J'ai raté ma sortie d'autoroute. Je :|+continue jusqu'à la sortie suivante|-recule sur la bande d'arrêt d'urgence|-fais demi-tour|La marche arrière et le demi-tour sur autoroute sont interdits et très dangereux.
+L|La bande d'arrêt d'urgence peut servir :|+en cas de panne ou d'urgence|-pour téléphoner|-pour doubler un bouchon|Elle est réservée à la nécessité absolue et aux véhicules prioritaires.
+L|Dans un embouteillage sur autoroute, je pense à :|+laisser un couloir pour les secours|+allumer mes feux de détresse si je suis le dernier|-rouler sur la bande d'arrêt d'urgence|Les véhicules de la file de gauche se serrent à gauche, les autres à droite.
+L|Avant de changer de direction, dans quel ordre ?|+Rétroviseurs, clignotant, angle mort|-Clignotant, volant, rétroviseurs|-Angle mort, volant, clignotant|On regarde, on prévient, on revérifie, puis on tourne.
+L|Pour tourner à droite, je me place :|+près du bord droit de la chaussée|-au milieu|-à gauche pour prendre plus large|Et je vérifie l'angle mort droit : un vélo peut remonter.
+L|Une ligne continue sépare les deux sens. Je peux la franchir :|+pour dépasser un cycliste si la visibilité le permet|-pour dépasser une voiture lente|-pour faire demi-tour|Depuis 2015 on peut chevaucher la ligne pour laisser l'espace à un cycliste. Sinon : 135 € et 3 points.
+L|Une flèche de rabattement au sol m'indique :|+de me rabattre car la ligne continue approche|-un sens unique|-une voie de bus|Le marquage au sol prévient avant la ligne continue : je ne commence plus de dépassement.
+C|La limite d'alcool dans le sang pour un permis probatoire est de :|+0,2 g/l|-0,5 g/l|-0,8 g/l|0,2 g/l, soit zéro verre. Pour les autres conducteurs : 0,5 g/l.
+C|Un verre standard servi dans un bar fait monter l'alcoolémie d'environ :|+0,20 à 0,25 g/l|-0,05 g/l|-0,50 g/l|Un verre de vin, une bière ou un alcool fort servis au bar contiennent à peu près la même quantité d'alcool pur (10 g).
+C|En moyenne, l'alcool s'élimine à raison de :|+0,10 à 0,15 g/l par heure|-0,50 g/l par heure|-1 g/l par heure|Ni le café, ni la douche froide, ni l'air frais n'accélèrent l'élimination.
+C|L'alcool au volant :|+rétrécit le champ visuel|+allonge le temps de réaction|-améliore la concentration|L'alcool désinhibe : on prend plus de risques en se croyant en forme.
+C|Conduire après avoir consommé des stupéfiants :|+est un délit, quelle que soit la quantité|+fait perdre 6 points|-est toléré en petite quantité|Le dépistage salivaire se fait même sans infraction. Alcool et cannabis ensemble multiplient fortement le risque.
+C|Le temps de réaction d'un conducteur attentif est d'environ :|+1 seconde|-0,2 seconde|-3 secondes|1 seconde en bonne forme. La fatigue, l'alcool ou le téléphone peuvent le doubler.
+C|À 90 km/h, pendant 1 seconde de réaction, je parcours environ :|+27 mètres|-9 mètres|-45 mètres|On multiplie le chiffre des dizaines par 3 : 9 x 3 = 27 mètres.
+C|À 50 km/h, pendant 1 seconde de réaction, je parcours environ :|+15 mètres|-5 mètres|-30 mètres|5 x 3 = 15 mètres (14 mètres en calcul exact).
+C|Les premiers signes de somnolence sont :|+des bâillements et paupières lourdes|+la nuque raide et l'envie de bouger|-une meilleure vision|Une seule solution : s'arrêter et dormir 15 à 20 minutes.
+C|Sur un long trajet, je fais une pause au moins :|+toutes les 2 heures|-toutes les 4 heures|-quand le réservoir est vide|Toutes les deux heures, et dès les premiers signes de fatigue.
+C|Les heures où le risque de somnolence est le plus fort :|+entre 2 h et 5 h|+entre 13 h et 15 h|-entre 9 h et 11 h|Le corps baisse de régime la nuit et après le déjeuner.
+C|Un pictogramme rouge de niveau 3 sur une boîte de médicament signifie :|+ne pas conduire|-être prudent|-demander l'avis d'un ami|Niveau 1 jaune : prudence. Niveau 2 orange : avis d'un professionnel de santé. Niveau 3 rouge : ne pas conduire.
+C|Le téléphone tenu en main au volant :|+est interdit même à l'arrêt dans la circulation|+coûte 135 € et 3 points|-est autorisé au feu rouge|Au feu rouge, on est toujours en circulation. Les écouteurs et casques sont interdits aussi. Le préfet peut en plus suspendre le permis, jusqu'à 6 mois.
+C|Lire un message en roulant multiplie le risque d'accident par :|+23|-2|-5|Écrire ou lire détourne les yeux, les mains et l'attention en même temps. Téléphoner multiplie le risque par 3.
+C|Quand la vitesse augmente, mon champ de vision :|+se rétrécit|-s'élargit|-reste identique|Environ 100 degrés à 40 km/h, 30 degrés à 130 km/h : on ne voit plus ce qui arrive par les côtés.
+C|Mon regard en virage doit porter :|+loin, vers la sortie du virage|-juste devant le capot|-sur le compteur|On va là où l'on regarde. Regarder loin permet d'anticiper et de garder la trajectoire.
+C|Pour ne pas être ébloui la nuit par la voiture d'en face, je regarde :|+le bord droit de la chaussée|-ses phares|-mon tableau de bord|Je ralentis et je suis la ligne de rive à droite.
+C|La distance d'arrêt comprend :|+la distance parcourue pendant le temps de réaction|+la distance de freinage|-la distance de sécurité|Distance d'arrêt = réaction + freinage.
+C|À 50 km/h sur route sèche, la distance d'arrêt est d'environ :|+25 mètres|-10 mètres|-50 mètres|On multiplie le chiffre des dizaines par lui-même : 5 x 5 = 25 mètres.
+C|À 80 km/h sur route sèche, la distance d'arrêt est d'environ :|+64 mètres|-40 mètres|-90 mètres|8 x 8 = 64 mètres. Sur route mouillée, on ajoute la moitié : près de 100 mètres.
+C|Si ma vitesse double, ma distance de freinage :|+est multipliée par 4|-double|-reste la même|L'énergie augmente avec le carré de la vitesse.
+C|En agglomération, à 50 km/h, 2 secondes de distance de sécurité correspondent à environ :|+28 mètres|-10 mètres|-50 mètres|À 50 km/h on fait 14 mètres par seconde.
+C|Mon capital de points au début du permis probatoire est de :|+6 points|-8 points|-12 points|6 points, puis +2 par an sans infraction (+3 par an après la conduite accompagnée).
+C|Sans conduite accompagnée, la période probatoire dure :|+3 ans|-2 ans|-1 an|3 ans, ou 2 ans après une conduite accompagnée. Une formation post-permis peut la réduire.
+C|Je suis stressé et énervé. Je :|+attends de me calmer avant de partir|-roule plus vite pour arriver plus tôt|-mets la musique très fort|Les émotions fortes détournent l'attention autant que le téléphone.
+C|Une personne âgée au volant peut avoir :|+une vision de nuit réduite|+des réflexes plus lents|-un temps de réaction plus court|À chacun d'adapter ses trajets à son état. Un avis médical aide à continuer sans danger.
+R|Par temps de pluie, la vitesse maximale sur autoroute est de :|+110 km/h|-130 km/h|-90 km/h|130 par temps sec, 110 sous la pluie, 50 si la visibilité est inférieure à 50 mètres.
+R|En permis probatoire, je roule sur autoroute à :|+110 km/h maximum|-130 km/h maximum|-90 km/h maximum|110 sur autoroute, 100 sur route à chaussées séparées, 80 sur les autres routes, 50 en ville.
+R|Avec une visibilité inférieure à 50 mètres, la vitesse est limitée à :|+50 km/h partout|-80 km/h sur route|-70 km/h sur autoroute|50 km/h sur toutes les routes, autoroute comprise.
+R|Sur une route à double sens hors agglomération, sans panneau, la vitesse maximale est de :|+80 km/h|-90 km/h|-100 km/h|80 km/h. Certains départements remontent des routes à 90 km/h : un panneau l'indique alors.
+R|Sur une route à deux chaussées séparées par un terre-plein, par temps sec, la limite est de :|+110 km/h|-90 km/h|-130 km/h|110 km/h, 100 sous la pluie et en permis probatoire.
+R|En agglomération, sauf indication contraire, je roule à :|+50 km/h maximum|-30 km/h maximum|-60 km/h maximum|La limite commence au panneau d'entrée d'agglomération. De plus en plus de villes passent à 30.
+R|Sur route mouillée, la distance d'arrêt par rapport au sec est :|+multipliée par 1,5 environ|-identique|-divisée par 2|L'adhérence baisse : on allonge aussi la distance de sécurité.
+R|Le risque d'aquaplanage augmente avec :|+la vitesse|+des pneus usés ou sous-gonflés|-des pneus neufs|Le pneu n'évacue plus l'eau et flotte. On lève le pied, volant droit, sans freiner fort.
+R|En cas d'aquaplanage, je :|+lâche l'accélérateur sans mouvement brusque|-freine à fond|-braque fort|On attend que les pneus retrouvent le contact avec la route.
+R|Le verglas est fréquent :|+sur les ponts et dans les zones à l'ombre|-seulement en montagne|-en plein soleil|Les ponts gèlent en premier, car l'air froid passe dessous.
+R|Sur la neige ou le verglas, je :|+multiplie les distances|+conduis avec des gestes doux|-freine fort pour tester l'adhérence|Rapport élevé, accélérations légères, frein moteur.
+R|Par brouillard, j'allume :|+les feux de croisement|+les feux de brouillard arrière|-les feux de route|Les feux de route forment un mur blanc : l'eau en suspension renvoie la lumière.
+R|Sous la pluie, je peux allumer :|+les feux de croisement|+les feux de brouillard avant|-les feux de brouillard arrière|Le brouillard arrière éblouit sous la pluie : il est interdit.
+R|Par neige qui tombe, je peux allumer :|+les feux de brouillard avant|+les feux de brouillard arrière|-aucun feu|Croisement, brouillard avant et arrière sont autorisés par neige et brouillard.
+R|Le vent latéral est particulièrement dangereux :|+à la sortie d'un pont ou d'un tunnel|+en dépassant un camion|-dans une rue étroite|Je ralentis et je tiens fermement le volant.
+R|À l'entrée d'un tunnel, je :|+allume les feux de croisement|+garde mes distances|-mets mes feux de détresse|Il est interdit de s'y arrêter ou d'y faire demi-tour, sauf urgence.
+R|En cas d'incendie dans un tunnel, je :|+coupe le moteur et laisse la clé ou la carte|+rejoins l'issue de secours|-fais demi-tour|-reste dans la voiture|La fumée tue plus vite que le feu : on quitte le véhicule et on suit les issues.
+R|Une ligne discontinue de traits longs et rapprochés (ligne de dissuasion) :|+permet de dépasser un véhicule très lent|-interdit tout dépassement|-indique une piste cyclable|Les traits sont plus longs que les intervalles : on ne franchit que pour dépasser un véhicule lent.
+R|Une ligne mixte (une continue et une discontinue côte à côte) :|+je regarde la ligne la plus proche de moi|-je regarde la plus éloignée|-elle interdit toujours de dépasser|Discontinue de mon côté : je peux franchir et me rabattre.
+R|Un marquage jaune continu au bord du trottoir interdit :|+l'arrêt et le stationnement|-seulement le stationnement|-la circulation des vélos|Jaune continu : arrêt et stationnement interdits. Jaune discontinu : stationnement interdit.
+R|Un marquage jaune discontinu au bord du trottoir interdit :|+le stationnement|-l'arrêt et le stationnement|-seulement les camions|L'arrêt bref reste possible, conducteur à proximité.
+R|Les marquages temporaires de chantier sont de couleur :|+jaune|-bleue|-rouge|Ils remplacent les marquages blancs pendant les travaux.
+R|En descente longue, j'utilise :|+le frein moteur en rétrogradant|-le point mort|-uniquement la pédale de frein|Freiner en continu surchauffe les freins, qui peuvent lâcher.
+R|En montagne, avant un virage sans visibilité, je peux :|+klaxonner|+serrer à droite|-couper le virage|Hors agglomération, l'avertisseur sert à signaler son approche.
+R|Une route bombée ou en dévers :|+peut déporter la voiture vers l'extérieur|-améliore toujours l'adhérence|Je ralentis avant le virage, pas pendant.
+R|Aux abords d'un passage à niveau dont le feu rouge clignote, je :|+m'arrête avant les barrières|-passe vite avant la fermeture|-passe en chicane|Le train peut arriver en 25 secondes. Un arrêt s'impose dès que le feu clignote.
+R|Je suis bloqué sur un passage à niveau. Je :|+fais sortir tout le monde et alerte avec le téléphone de la borne|-attends dans la voiture|On évacue d'abord. Si besoin, on force la barrière : elle est faite pour casser.
+R|La nuit, le risque d'accident mortel est :|+plus élevé que le jour|-identique|-plus faible car il y a moins de monde|La nuit représente moins de 10 % du trafic, mais près de la moitié des tués.
+R|Mes feux de croisement éclairent à environ :|+30 mètres|-100 mètres|-150 mètres|Je dois pouvoir m'arrêter dans la zone éclairée : je ralentis, 70 km/h est déjà beaucoup.
+R|Mes feux de route éclairent à au moins :|+100 mètres|-30 mètres|-50 mètres|100 mètres. On repasse en croisement dès qu'on croise ou qu'on suit quelqu'un.
+R|En zone de rencontre, la vitesse est limitée à :|+20 km/h|-30 km/h|-50 km/h|Les piétons y sont prioritaires sur les véhicules, tramway excepté, et peuvent marcher sur la chaussée.
+R|Dans une zone 30, la plupart des rues à sens unique sont :|+à double sens pour les vélos|-interdites aux vélos|-réservées aux bus|Un cycliste peut arriver en face : c'est normal.
+R|Des gravillons sur la chaussée :|+réduisent l'adhérence|+peuvent être projetés|-améliorent le freinage|Je ralentis et j'augmente les distances.
+U|Un piéton s'engage sur un passage protégé. Je :|+m'arrête et le laisse traverser|-klaxonne|-le contourne|Refuser la priorité à un piéton : 135 € et 6 points.
+U|Un piéton attend au bord et montre clairement qu'il veut traverser. Je :|+m'arrête|-continue, il n'est pas engagé|Le piéton engagé ou qui montre l'intention de traverser est prioritaire.
+U|Une voiture est arrêtée devant un passage piéton. Je :|+ne la dépasse pas|-la dépasse par la gauche|-klaxonne|Elle cache peut-être un piéton. Le dépassement est interdit si un piéton est engagé.
+U|Une personne avec une canne blanche au bord du trottoir :|+est aveugle ou malvoyante|+doit être laissée passer|-peut entendre une voiture électrique de loin|Je m'arrête et je lui laisse tout le temps nécessaire.
+U|Un ballon roule sur la chaussée. Je m'attends à :|+voir surgir un enfant|-rien de particulier|Les enfants voient mal les voitures sur les côtés et jugent mal les vitesses.
+U|Un enfant de moins de 8 ans à vélo peut rouler sur le trottoir :|+oui, à l'allure du pas|-non, jamais|Au-delà de 8 ans, il roule sur la chaussée ou la piste cyclable. Casque obligatoire jusqu'à 12 ans.
+U|Un cycliste peut rouler au milieu de sa voie :|+oui, en agglomération par exemple pour s'éloigner des voitures garées|-non, il doit toujours rouler dans le caniveau|Il se protège des portières. Je patiente ou je change de voie pour le dépasser.
+U|Avant d'ouvrir ma portière côté chaussée, je :|+regarde dans le rétroviseur et l'angle mort|+ouvre avec la main opposée|-ouvre vite|La main opposée oblige à tourner le buste, et donc à voir les cyclistes.
+U|Une trottinette électrique est autorisée à partir de :|+14 ans|-8 ans|-18 ans|14 ans, 25 km/h maximum, une seule personne, interdite sur le trottoir.
+U|Une moto est plus difficile à voir car :|+elle est étroite|+elle peut être cachée par le montant du pare-brise|-elle n'a pas de feu|Et sa vitesse est difficile à estimer. Je regarde deux fois avant de tourner.
+U|La circulation inter-files des motos sur autoroute :|+est autorisée sous conditions|-est toujours interdite|Entre les deux voies les plus à gauche, trafic dense, 50 km/h au plus. Je garde mes clignotants et mes rétroviseurs en tête.
+U|Je suis derrière un poids lourd. Je suis hors de vue du conducteur si :|+je ne vois pas ses rétroviseurs|-je suis à 100 mètres|Si je ne vois pas ses rétroviseurs, il ne me voit pas.
+U|Les angles morts d'un camion se trouvent :|+juste devant la cabine|+sur les côtés|+juste derrière|-nulle part grâce aux caméras|Ils sont immenses, surtout à droite. L'autocollant « Angles morts » le rappelle.
+U|Un camion se déporte à gauche avant de tourner à droite. Je :|+reste derrière|-le dépasse par la droite|Il a besoin de place : passer à droite, c'est risquer d'être écrasé.
+U|Un car scolaire est arrêté, feux de détresse allumés. Je :|+ralentis fortement|+me prépare à m'arrêter|-passe à vitesse normale|Un enfant peut traverser devant ou derrière le car.
+U|Je croise un tracteur agricole avec gyrophare orange. Je :|+ralentis, il peut être large|-me range comme pour une ambulance|L'orange signale un véhicule lent ou encombrant, il n'est pas prioritaire.
+U|Un convoi exceptionnel arrive en face avec des motards. Je :|+ralentis et serre à droite, au besoin je m'arrête|-garde ma place|Les guidons du convoi peuvent donner des ordres : on leur obéit.
+U|Un cavalier avance au bord de la route. Je :|+ralentis et m'écarte largement|-klaxonne pour prévenir|Le bruit peut effrayer le cheval. On passe lentement, avec au moins 1,50 m.
+U|Derrière un tramway arrêté à une station sans refuge, je :|+laisse les voyageurs monter et descendre|-passe entre le tram et le trottoir|Je m'arrête tant que des piétons traversent.
+U|La conduite courtoise, c'est :|+laisser s'insérer un véhicule|+garder ses distances|-rester sur la voie de gauche|Anticiper et laisser de la place évite la plupart des conflits.
+U|Un conducteur me colle. Je :|+garde mon calme et facilite son dépassement|-freine d'un coup pour l'avertir|-accélère|Freiner exprès est dangereux et punissable.
+U|Une voiture porte à l'arrière un disque blanc avec un A rouge :|+son conducteur est en période probatoire|-c'est une auto-école|-c'est un véhicule de secours|Le « A » d'apprenti est obligatoire toute la période probatoire.
+D|En permis probatoire, le disque A doit être placé :|+à l'arrière du véhicule|-sur le pare-brise|-il est facultatif|À l'arrière, visible. Oubli : 35 €. Il s'applique à celui qui conduit.
+D|Franchir un feu rouge coûte :|+135 € et 4 points|-90 € et 1 point|-135 € et 2 points|C'est la même sanction que pour un stop non respecté.
+D|Ne pas porter sa ceinture coûte au conducteur :|+135 € et 3 points|-35 €|-135 € sans point|L'amende concerne aussi les passagers majeurs, sans perte de points pour eux.
+D|Une alcoolémie entre 0,5 et 0,8 g/l entraîne :|+135 € d'amende et 6 points en moins|-un simple avertissement|À partir de 0,8 g/l, c'est un délit : tribunal, prison possible.
+D|Un excès de vitesse de 50 km/h ou plus au-dessus de la limite :|+est un délit|-coûte seulement 135 €|Depuis la fin de 2025, c'est un délit dès la première fois : jusqu'à 3 mois de prison et 3 750 €, 6 points en moins.
+D|Je peux récupérer 4 points en :|+suivant un stage de sensibilisation|-payant l'amende plus vite|-repassant le code|Un stage volontaire par an au plus. Il est obligatoire en permis probatoire si je perds 3 points ou plus.
+D|Mon permis est invalidé quand :|+mon solde de points est nul|-j'ai perdu 6 points sur 12|Je dois rendre mon permis, attendre 6 mois, et repasser des examens.
+D|Lors d'un contrôle, je présente :|+le permis de conduire|+le certificat d'immatriculation|-la facture de la voiture|L'assurance est vérifiée dans un fichier depuis avril 2024 : plus de vignette verte.
+D|L'assurance minimale obligatoire couvre :|+les dommages causés aux autres|-ma propre voiture|-le vol|C'est la responsabilité civile, « au tiers ». Rouler sans assurance est un délit.
+D|Le premier contrôle technique d'une voiture neuve se fait :|+dans les 6 mois avant ses 4 ans|-après 1 an|-après 10 ans|Puis tous les 2 ans.
+D|Après un accident matériel, le constat amiable s'envoie à l'assurance sous :|+5 jours ouvrés|-24 heures|-1 mois|Signé des deux conducteurs, il ne se modifie plus. L'appli e-constat existe aussi.
+D|J'ai changé d'adresse. Je mets à jour ma carte grise dans un délai de :|+1 mois|-6 mois|-1 an|La démarche se fait en ligne, gratuite les premières fois.
+D|Je peux passer l'examen pratique du permis B à partir de :|+17 ans|-16 ans|-18 ans|17 ans depuis 2024, avec le droit de conduire dès l'obtention.
+D|Avec un permis B, je peux conduire un véhicule de :|+3,5 tonnes de PTAC maximum|+9 places maximum, conducteur compris|-7,5 tonnes|Au-delà, il faut un permis C ou D.
+D|Avec un permis B, je peux tracter une remorque :|+de 750 kg de PTAC maximum sans formalité|-de n'importe quel poids|Au-delà de 750 kg, tout dépend du total voiture + remorque : B jusqu'à 3,5 t, B96 jusqu'à 4,25 t, BE ensuite.
+D|Refuser de s'arrêter à un contrôle :|+est un délit|-est une simple contravention|Le refus d'obtempérer entraîne prison, amende et 6 points en moins.
+D|Le certificat d'immatriculation d'un véhicule acheté d'occasion doit être refait sous :|+1 mois|-6 mois|-15 jours|Le certificat barré et daté permet de rouler pendant 1 mois.
+D|Je peux dépasser la limitation de vitesse pour dépasser une voiture :|+non, jamais|-oui, de 20 km/h|La limite est la même pendant un dépassement.
+S|Dans quel ordre agir face à un accident ?|+Protéger, alerter, secourir|-Secourir, alerter, protéger|-Alerter, secourir, protéger|D'abord éviter un deuxième accident.
+S|Le numéro d'urgence valable dans toute l'Europe est le :|+112|-15|-17|15 : SAMU. 17 : police. 18 : pompiers. 112 : toutes urgences. 114 : par SMS pour les personnes sourdes.
+S|Le 114 est destiné :|+aux personnes qui ne peuvent pas parler ou entendre|-aux pannes sur autoroute|On y écrit par SMS, appli ou visio.
+S|Sur autoroute, j'alerte de préférence :|+avec une borne d'appel orange|-en marchant sur les voies|La borne localise l'appel. Il y en a une tous les 2 km environ. On marche derrière la glissière.
+S|Lors de l'appel aux secours, j'indique :|+le lieu précis|+le nombre et l'état des victimes|-le nom du responsable|Et je raccroche seulement quand l'opérateur me le dit.
+S|Une victime ne répond pas mais respire. Je :|+la place en position latérale de sécurité|-l'assois|-lui donne à boire|Sur le côté, elle ne s'étouffe pas. J'alerte et je surveille sa respiration.
+S|Une victime ne répond pas et ne respire pas. Je :|+fais alerter les secours|+commence le massage cardiaque|-la mets sur le côté|Alerter, masser, défibriller. Chaque minute perdue enlève environ 10 % de chances de survie.
+S|Le rythme du massage cardiaque chez l'adulte est de :|+100 à 120 compressions par minute|-50 par minute|-200 par minute|Au milieu de la poitrine, bras tendus, environ 5 cm de profondeur.
+S|Le défibrillateur automatisé peut être utilisé :|+par tout le monde|-seulement par un médecin|Il parle et guide. Il ne délivre un choc que si c'est nécessaire.
+S|Pour arrêter un saignement abondant, je :|+appuie fortement et directement sur la plaie|-passe de l'eau dessus|-attends les secours|Avec un tissu propre, sans relâcher. Le garrot sert si la compression est impossible ou insuffisante.
+S|Un motard est au sol. Son casque :|+ne doit pas être retiré|-doit être enlevé tout de suite|On risque d'aggraver une blessure du cou. Exception : s'il ne respire plus et qu'on sait faire.
+S|Je peux déplacer une victime :|+seulement si un danger immédiat la menace|-toujours, pour dégager la route|Incendie, noyade, voie de train : dégagement d'urgence. Sinon, on ne bouge personne.
+S|Donner à boire à un blessé :|+est interdit|-est conseillé s'il a soif|Il pourrait s'étouffer ou devoir être opéré.
+S|Un blessé se plaint du dos après le choc. Je :|+lui demande de ne pas bouger|-l'aide à se lever|On maintient sa tête dans l'axe si on le peut, et on le couvre.
+S|Sur route, je pose le triangle à environ :|+30 mètres du véhicule|-5 mètres|-200 mètres|Ou avant un virage ou un sommet de côte. Jamais sur autoroute.
+S|En panne sur autoroute, je :|+enfile le gilet avant de sortir|+me mets derrière la glissière|-pose le triangle|-répare sur place|Feux de détresse, gilet, sortie côté droit, tout le monde derrière la glissière.
+S|Ne pas porter secours à une personne en danger :|+est un délit|-est autorisé si on n'est pas formé|Au minimum, on alerte. La loi protège ceux qui aident de bonne foi.
+Q|Avant de monter en voiture, je fais le tour pour vérifier :|+les pneus et les feux|+l'absence d'obstacle ou d'enfant|-le niveau de carburant|Ce tour prend 20 secondes.
+Q|Dans quel ordre m'installer au poste de conduite ?|+Siège, volant, rétroviseurs, ceinture|-Rétroviseurs, siège, ceinture|-Ceinture, rétroviseurs, siège|Changer le siège après coup dérègle les rétroviseurs.
+Q|L'appuie-tête est bien réglé quand son sommet arrive :|+au niveau du haut du crâne|-à la nuque|-aux épaules|Trop bas, il aggrave le coup du lapin.
+Q|Assis, jambe gauche sur l'embrayage enfoncé, mon genou doit être :|+légèrement fléchi|-complètement tendu|-plié à angle droit|Une jambe tendue transmet le choc à la hanche et empêche d'appuyer à fond.
+Q|Le rétroviseur intérieur doit montrer :|+toute la lunette arrière|-mon visage|-la banquette|Il donne la vraie distance, les extérieurs éloignent souvent.
+Q|Je m'arrête en côte, face à la montée, le long d'un trottoir. Je braque les roues :|+vers la chaussée|-vers le trottoir|En montée, le pneu vient se caler contre le trottoir si la voiture recule. En descente, on braque vers le trottoir.
+Q|Pour quitter la voiture, je :|+serre le frein de stationnement|+coupe le contact|-laisse les clés pour la fourrière|Et j'engage la première ou la marche arrière, ou P en automatique.
+Q|Je peux laisser un enfant seul dans la voiture :|+jamais|-5 minutes avec la vitre entrouverte|Même par temps doux, l'habitacle peut devenir mortel en quelques minutes.
+Q|Le stationnement est interdit :|+sur un trottoir|+sur un passage piéton et 5 m avant|+devant un garage|-sur une place en épi|Trottoir, passage piéton et piste cyclable : stationnement très gênant, 135 €.
+Q|Laisser sa voiture au même endroit sur la voie publique est limité à :|+7 jours|-24 heures|-30 jours|Au-delà c'est un stationnement abusif. Une commune peut fixer moins.
+Q|À droite dans une rue à double sens, je peux me garer :|+dans le sens de la circulation|-dans n'importe quel sens|En agglomération, on se gare à droite dans son sens, sauf rue à sens unique.
+Q|La différence entre arrêt et stationnement :|+à l'arrêt, le conducteur reste à proximité et peut partir aussitôt|-l'arrêt dure moins d'une heure|L'arrêt sert à déposer quelqu'un ou à charger.
+Q|Sur une place avec le symbole fauteuil roulant, je peux me garer :|+avec une carte mobilité inclusion stationnement|-si je reste dans la voiture|Sinon : 135 € et fourrière possible.
+Q|Une borne de recharge libre : je peux m'y garer avec une voiture essence :|+non, jamais|-oui, si elle est libre|La place est réservée aux véhicules en charge.
+Q|Pour ouvrir ma porte, la main la plus éloignée de la poignée sert à :|+m'obliger à regarder derrière|-forcer moins|On l'appelle le geste hollandais.
+M;v:huile|Ce témoin rouge s'allume en roulant. Je :|+m'arrête immédiatement et coupe le moteur|-roule jusqu'au garage|-ajoute de l'eau|Pression d'huile insuffisante : le moteur peut casser en quelques instants.
+M;v:temp_eau|Ce témoin rouge signale :|+une surchauffe du liquide de refroidissement|-un manque de lave-glace|-le chauffage en panne|Arrêt immédiat. On n'ouvre jamais le bouchon à chaud.
+M;v:batterie|Ce témoin rouge s'allume moteur tournant. Il signale :|+un défaut de charge de la batterie|-une batterie neuve|L'alternateur ne charge plus : on coupe les équipements inutiles et on va au garage.
+M;v:frein|Ce témoin rouge reste allumé, frein de stationnement desserré. Je :|+m'arrête et fais dépanner|-continue doucement|Il peut manquer du liquide de frein.
+M;v:frein_p|Ce témoin rouge indique :|+le frein de stationnement est serré|-la place de parking est libre|Il doit s'éteindre avant de rouler.
+M;v:abs|Ce témoin orange signale :|+un défaut du système antiblocage des roues|-un airbag inactif|Le freinage normal marche encore, mais les roues peuvent se bloquer.
+M;v:pneu|Ce témoin orange signale :|+une pression de pneu insuffisante|-un pneu neuf|Je ralentis, je m'arrête dès que possible et je contrôle.
+M;v:moteur|Ce témoin orange fixe signale :|+un défaut du moteur ou de l'antipollution|-un manque de carburant|Fixe : garage rapidement. Clignotant : je lève le pied et je m'arrête dès que possible.
+M;v:airbag|Ce témoin reste allumé en roulant. Il signale :|+un défaut d'airbag ou de prétensionneur|-un passager non attaché|Les airbags peuvent ne pas se déclencher : garage.
+M;v:brouillard_ar|Ce témoin orange indique que sont allumés :|+les feux de brouillard arrière|-les feux de brouillard avant|-les feux de route|Orange, traits horizontaux : arrière. Vert, traits inclinés vers le bas : avant.
+M;v:route|Ce témoin bleu indique :|+les feux de route|-les feux de croisement|-les feux diurnes|Le bleu est réservé aux feux de route : attention à l'éblouissement.
+M;v:croisement|Ce témoin vert indique :|+les feux de croisement|-les feux de route|Traits inclinés vers le bas, comme le faisceau.
+M;v:degivrage_ar|Ce symbole commande :|+le désembuage de la lunette arrière|-le désembuage du pare-brise|Le rectangle, c'est l'arrière. L'arc de cercle, c'est l'avant.
+M;v:voir_clair|Ce symbole commande :|+le désembuage du pare-brise|-la lunette arrière|La forme arrondie représente le pare-brise.
+M;v:ceinture|Ce témoin rouge signale :|+une ceinture non bouclée|-un airbag désactivé|Je m'arrête en sécurité et je fais boucler la ceinture.
+M|La profondeur minimale des rainures d'un pneu est de :|+1,6 mm|-0,5 mm|-4 mm|Des témoins au fond des rainures indiquent cette limite.
+M|Je contrôle la pression des pneus :|+à froid|+tous les mois et avant un long trajet|-juste après l'autoroute|À chaud, la pression monte et fausse la mesure.
+M|Un pneu sous-gonflé :|+s'use plus vite et peut éclater|+augmente la consommation|-améliore l'adhérence|Et la distance de freinage s'allonge.
+M|Sur un même essieu, les deux pneus doivent être :|+identiques (marque, type, dimensions)|-de marques différentes|On les change par deux.
+M|En zone de montagne signalée, du 1er novembre au 31 mars, il faut :|+des pneus hiver ou des chaînes à bord|-rien de spécial|Des panneaux indiquent l'entrée et la sortie de la zone. Les pneus doivent porter le symbole 3PMSF (montagne et flocon).
+M|L'ABS permet :|+de garder le contrôle de la direction en freinant fort|-de toujours raccourcir le freinage|On appuie à fond, sans relâcher, et on peut contourner l'obstacle.
+M|L'ESP (contrôle de trajectoire) :|+aide à corriger une perte d'adhérence|-permet de rouler plus vite en virage|Il freine une roue à la fois, mais ne change pas les lois de la physique.
+M|Des essuie-glaces qui laissent des traces :|+doivent être remplacés|-doivent être huilés|Mauvaise visibilité assurée, surtout de nuit.
+M|Un clignotant qui bat plus vite que d'habitude signale :|+une ampoule grillée|-une batterie trop chargée|Je contrôle les clignotants avant, arrière et latéraux du même côté.
+M|Le niveau d'huile se contrôle :|+moteur froid, sur sol plat|-moteur tournant|-juste après l'arrêt|Entre mini et maxi. Trop d'huile abîme aussi le moteur.
+M|Le régulateur de vitesse est déconseillé :|+en trafic dense|+sur route glissante|-sur autoroute dégagée|Il retarde la réaction et peut accélérer au mauvais moment.
+M|L'aide au maintien dans la voie :|+me laisse responsable de la conduite|-me permet de lâcher le volant|Une aide peut se tromper : marquage effacé, soleil, pluie.
+M|Quand je recule avec une caméra, je dois aussi :|+regarder autour et dans les rétroviseurs|-ne regarder que l'écran|La caméra ne montre pas tout, et la vitre peut être sale.
+P|La ceinture est obligatoire :|+à toutes les places équipées|-seulement à l'avant|Un passager arrière non attaché écrase celui de devant en cas de choc.
+P|La sangle de la ceinture doit passer :|+sur le bassin et au milieu de l'épaule|-sur le ventre|-sous le bras|À plat, non vrillée, sans gros manteau. Femme enceinte : sous le ventre.
+P|À 50 km/h, un choc sans ceinture équivaut à une chute de :|+10 mètres environ, soit 3 étages|-1 mètre|On ne peut pas se retenir avec les bras au-delà de 20 km/h.
+P|Un enfant doit voyager dans un siège ou rehausseur adapté jusqu'à :|+10 ans|-6 ans|-14 ans|Ou jusqu'à ce que la ceinture passe bien sur son épaule, vers 1,35 m à 1,50 m.
+P|Un siège bébé dos à la route à l'avant :|+exige de désactiver l'airbag passager|-est interdit|L'airbag projetterait le siège avec une force mortelle.
+P|Avec un siège i-Size, l'enfant voyage dos à la route au moins jusqu'à :|+15 mois|-6 mois|-4 ans|C'est la position la plus sûre pour son cou, à garder le plus longtemps possible.
+P|Qui paie l'amende si un passager de 15 ans n'est pas attaché ?|+Le conducteur|-Le passager|-Personne|Le conducteur répond des mineurs : 135 € par enfant, sans perte de points.
+P|Les bagages lourds se placent :|+au fond du coffre, contre les sièges|-sur la plage arrière|-sur le toit|Le plus bas et le plus près du centre possible.
+P|Un objet de 1 kg sur la plage arrière, lors d'un choc à 50 km/h, frappe comme :|+une masse de plusieurs dizaines de kilos|-1 kg|Tout objet non fixé devient un projectile.
+P|Un chargement dépasse à l'arrière de plus de 1 mètre. Je dois :|+le signaler par un dispositif réfléchissant|-rouler feux de détresse allumés|3 mètres au maximum à l'arrière, et rien ne doit dépasser à l'avant.
+P|Un animal en voiture doit :|+être attaché ou séparé du conducteur|-voyager sur les genoux|Caisse, filet ou harnais.
+P|L'airbag est efficace :|+avec la ceinture bouclée|+à 25 cm au moins du volant|-à la place de la ceinture|Il se gonfle en quelques centièmes de seconde et peut blesser quelqu'un de trop près.
+P|Avec un coffre de toit chargé, la voiture :|+est plus sensible au vent|+consomme plus|-freine mieux|Le centre de gravité monte et la tenue de route baisse.
+P|Voiture chargée pour les vacances. Je :|+augmente la pression des pneus|+baisse la hauteur des feux|-dégonfle un peu les pneus|Suivre l'étiquette de la portière.
+E|Pour réduire ma consommation, je :|+passe vite au rapport supérieur|+anticipe pour lever le pied tôt|-roule au point mort en descente|Moteur en prise, pied levé, l'injection se coupe : consommation nulle.
+E|Rouler à 110 au lieu de 130 km/h sur autoroute économise environ :|+20 % de carburant|-2 %|-60 %|Pour 100 km, on perd 8 minutes seulement.
+E|Des pneus sous-gonflés :|+augmentent la consommation|-la diminuent|Quelques pour cent en plus, et une usure rapide.
+E|La climatisation :|+augmente la consommation, surtout en ville|-ne consomme rien|On aère d'abord, et on garde 4 à 5 degrés d'écart avec l'extérieur.
+E|Un moteur froid :|+consomme et pollue plus sur les premiers kilomètres|-doit chauffer à l'arrêt 10 minutes|On part tout de suite, en douceur.
+E|À l'arrêt prolongé, je :|+coupe le moteur|-laisse tourner au ralenti|C'est obligatoire en stationnement, sauf nécessité.
+E|La vignette Crit'Air classe les véhicules selon :|+leurs émissions polluantes|-leur vitesse|-leur âge seulement|De 0 (vert, électrique) à 5. Elle sert en cas de restriction de circulation.
+E|Lors d'un pic de pollution, la préfecture peut :|+abaisser les limitations de vitesse|+limiter la circulation de certains véhicules|-interdire les transports en commun|On s'informe avant de partir.
+E|Jeter un déchet ou un mégot par la fenêtre :|+est interdit et sanctionné|-est toléré sur autoroute|Un mégot peut aussi déclencher un incendie.
+E|L'huile de vidange usagée :|+s'apporte en déchèterie ou au garage|-se verse à l'égout|Un litre peut polluer une énorme surface d'eau.
+E|Pour un trajet de moins de 3 km, le plus écologique est :|+la marche ou le vélo|-la voiture, moteur chaud|Sur trajet court, le moteur n'a pas le temps de chauffer.
+E|Le covoiturage :|+partage les frais et réduit les émissions|-est interdit en permis probatoire|Certaines voies marquées d'un losange blanc sont réservées aux véhicules à 2 personnes ou plus.
+E|Un comportement brusque (accélérer, freiner) :|+augmente la consommation|+use les freins et les pneus|-fait gagner beaucoup de temps|En ville, le gain est de l'ordre de la minute.
+E|Une galerie de toit vide :|+augmente quand même la consommation|-n'a aucun effet|On la démonte quand elle ne sert pas.

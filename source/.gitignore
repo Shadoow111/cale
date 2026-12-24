@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.pyc
+__pycache__/
+modele/sortie/*.blend
+essais/
+.venv/
+.construction.*
+.publication/
