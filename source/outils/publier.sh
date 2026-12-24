@@ -6,7 +6,7 @@ V=${1:?numéro de version}; cd "$(dirname "$0")/.."; D=.publication
 R=$(~/.local/share/android-sdk/build-tools/35.0.0/aapt2 dump badging apk/permis-clio.apk | grep -o "versionCode='[0-9]*'" | tr -dc 0-9); [ "$R" = "$V" ] || { echo "l'APK est en version $R, pas $V"; exit 1; }
 [ -d $D/.git ] || git clone -q git@github.com:Shadoow111/permis-clio.git $D
 git -C $D config user.name Shadoow111; git -C $D config user.email 120816537+Shadoow111@users.noreply.github.com
-cp -r publication/. $D/; cp apk/permis-clio.apk $D/; touch $D/.nojekyll
+cp -r publication/. $D/; cp apk/permis-clio.apk LICENSE.md $D/; touch $D/.nojekyll
 sed -i "s/VERSION/$V/;s/TAILLE/$(python3 -c "import os;print(f'{os.path.getsize(\"apk/permis-clio.apk\")/1e6:.1f}'.replace('.',','))")/" $D/index.html
 python3 - "$V" > $D/version.json <<'P'
 import hashlib, json, sys

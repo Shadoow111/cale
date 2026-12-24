@@ -20,4 +20,13 @@ Une question te semble fausse ou une commande ne marche pas ? [Signale-le ici](h
 
 Il est dans le dossier [source](source) : l'appli (`app`), la voiture en 3D dessinée par programme (`modele`), la partie Android (`android`) et les essais automatiques (`outils`). Les panneaux viennent de Wikimedia Commons, auteurs et licences dans `source/app/data/credits.json`.
 
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md) : tu peux utiliser Calé pour toi, le partager et le modifier gratuitement, à deux conditions.
+
+- **Aucun usage commercial** : ni vente, ni publicité, ni intégration dans un produit ou un service payant.
+- **Toujours me créditer** : garde le fichier de licence et la mention « Calé, créé par Shadoow111 » avec un lien vers https://github.com/Shadoow111/permis-clio, même dans une version modifiée.
+
+Les composants d'autres auteurs gardent leur propre licence, indiquée dans le même fichier. Pour un autre usage, demande-moi d'abord.
+
 Projet personnel, sans lien avec Renault ni avec l'administration.
