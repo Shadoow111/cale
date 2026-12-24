@@ -1,12 +1,11 @@
 {
- "version": 6,
- "octets": 4830260,
- "sha256": "6775c6d6f25c98ea640612103fb5c51902241720ef7274f04866a6eed796e984",
+ "version": 7,
+ "octets": 5055540,
+ "sha256": "d82bfa0f528958afab21ac56a756cc5d0e2972d494d217c0177585528353f4c4",
  "nouveautes": [
-  "Mode Conduire : la voiture démarre enfin, même à un seul doigt",
-  "La prochaine commande à toucher est entourée en jaune",
-  "Tableau de bord refait d'après une vraie Clio 6, avec 7 témoins de plus",
-  "Manette du capot au bon endroit, encastrée dans le montant",
-  "Coffre, hayon et plage arrière refaits"
+  "Portes, bouts de planche et pieds de planche refaits d'après des photos de la vraie Clio 6 : plus de pièces qui flottent",
+  "Manette du capot refaite et bien encastrée dans la garniture",
+  "Coffre : plus de fente ni de pièces qui traversent la carrosserie, joint et seuil ajoutés",
+  "Commandes de porte : la caméra vise maintenant le bon endroit"
  ]
 }

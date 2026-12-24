@@ -62,6 +62,10 @@ g=(1+5**.5)/2; K=20; dirs=[]
 for i in range(K): z=1-(i+.5)/K; r=math.sqrt(1-z*z); dirs.append((r*math.cos(2*math.pi*i/g),r*math.sin(2*math.pi*i/g),z))
 SANS=('vitre_claire','vitre_teintee','glace_optique','glace_rouge','icones','ecran_combine','ecran_central','sangle')
 def cuire(o):
+    q=o; fond=.12
+    while q:   # pièces que l'on voit surtout ouvertes : ombre moins dense
+        if q.name.startswith(('porte_','hayon','tablette','flancs')): fond=.42
+        q=q.parent
     M=monde(o); Mr=M.to_3x3(); me=o.data; ao={}; cn=me.corner_normals; vi=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',vi); val=np.ones((len(vi),4),np.float32)
     for li,v in enumerate(vi):
         n=cn[li].vector; k=(v,round(n.x,1),round(n.y,1),round(n.z,1))
@@ -77,7 +81,7 @@ def cuire(o):
                     h=T.ray_cast(p,t*x+b*y+nw*z,.32)[3]; s2+=1 if h is None else min(1,(h/.32)**.7)
                 s=max(s,s2)
             ao[k]=s/K
-        val[li,:3]=.88+.12*ao[k] if me.materials[0].name=='peinture' else .12+.88*ao[k]**1.15
+        val[li,:3]=.88+.12*ao[k] if me.materials[0].name=='peinture' else fond+(1-fond)*ao[k]**1.15
     return val
 if 'sansAO' not in sys.argv:
     # répartition sur plusieurs processus (le BVH est partagé par fork)

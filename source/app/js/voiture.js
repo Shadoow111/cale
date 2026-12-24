@@ -42,7 +42,7 @@ export class Voiture{
  // vérins du hayon et cordons de la plage : tendus entre leurs deux attaches
  liens(){const H=this.n.hayon,I=this.n.tablette;if(!H||!this.n.verin_tige_g)return;const s=this.anim.hay+9*(this.anim.tab||0);if(s===this.sLien)return;this.sLien=s;H.updateWorldMatrix(true,false);I.updateWorldMatrix(true,false);
   const A=new T.Vector3(),B=new T.Vector3(),D=new T.Vector3(),pose=(n,a,l)=>{const o=this.n[n];o.parent.updateWorldMatrix(true,false);o.position.copy(o.parent.worldToLocal(D.copy(a)));o.quaternion.setFromUnitVectors(Y,B.clone().sub(A).normalize());o.scale.set(1,l,1)};
-  for(const[c,x]of[['g',-1],['d',1]]){H.localToWorld(A.set(.585*x,-.205,.235));B.set(.625*x,.90,1.66);const l=A.distanceTo(B);pose('verin_tige_'+c,A,l);pose('verin_corps_'+c,A,Math.min(.27,l-.01));H.localToWorld(A.set(.52*x,-.30,.415));I.localToWorld(B.set(.52*x,.014,.585));pose('cordon_'+c,A,A.distanceTo(B))}}
+  for(const[c,x]of[['g',-1],['d',1]]){H.localToWorld(A.set(.565*x,-.200,.385));B.set(.657*x,1.00,1.615);const l=A.distanceTo(B);pose('verin_tige_'+c,A,l);pose('verin_corps_'+c,A,Math.min(.27,l-.01));H.localToWorld(A.set(.52*x,-.295,.560));I.localToWorld(B.set(.52*x,.014,.585));pose('cordon_'+c,A,A.distanceTo(B))}}
  rot(nom,axe,a){const o=this.n[nom];if(o)o.quaternion.copy(o.userData.q0).multiply(q.setFromAxisAngle(axe,a))}
  dep(nom,x,y,z){const o=this.n[nom];if(o)o.position.set(o.userData.p0.x+x,o.userData.p0.y+y,o.userData.p0.z+z)}
  vers(k,v,vit=5,dt=0){let a=this.anim[k];if(a===undefined)a=this.anim[k]=v;const d=v-a;a=Math.abs(d)<1e-4?v:a+d*Math.min(1,dt*vit);return this.anim[k]=a}
@@ -150,7 +150,7 @@ export class Voiture{
    for(const a of['av','ar']){const v=V('v'+a+s,b(`vitre_${a}_${s}`),1.8);this.dep(`vitre_${a}_${s}`,k*.045*v,-.40*v,0)}
    this.rot('retro_'+s,Y,-k*1.0*V('rab'+s,b('rabat'),2.5));const r=o['r'+s]||[0,0];const g=this.n['glace_retro_'+s];if(g){g.quaternion.copy(g.userData.q0).multiply(q.setFromEuler(new T.Euler(-V('ry'+s,r[1]),V('rx'+s,r[0]),0)))}
    this.rot('securite_enfant_'+s,X,.8*V('se'+s,b('securite_enfant_'+s)));this.rot('paresoleil_'+s,X,1.5*V('ps'+s,b('paresoleil_'+s)));this.n['bg']}
-  this.rot('hayon',X,-1.28*V('hay',b('hayon'),3));const cp=V('cap',b('capot'),3);this.rot('capot',X,.80*cp+(o.decroche&&!o.capot?.018:0));this.rot('tirette_capot',X,-.62*V('tir',t<(this.tTir||0)?1:0,9));this.rot('bequille',Z,-1.02*cp);this.rot('languette_capot',Y,.25*V('lan',o.capot?1:0));
+  this.rot('hayon',X,-1.20*V('hay',b('hayon'),3));const cp=V('cap',b('capot'),3);this.rot('capot',X,.80*cp+(o.decroche&&!o.capot?.018:0));this.rot('tirette_capot',X,-.62*V('tir',t<(this.tTir||0)?1:0,9));this.rot('bequille',Z,-1.02*cp);this.rot('languette_capot',Y,.25*V('lan',o.capot?1:0));
   this.rot('trappe',Y,2.0*V('tra',b('trappe')));const bo=V('bou',b('bouchon'));this.rot('bouchon_carburant',X,2.4*Math.min(1,bo*2));this.dep('bouchon_carburant',.12*bo,-.05*bo,0);
   this.rot('boite_gants',X,.85*V('bg',b('gants')));this.rot('bg_palette',X,-.3*V('bgp',b('gants')));this.rot('accoudoir',X,1.15*V('acc',b('accoudoir')));this.rot('tablette',X,-.50*this.anim.hay*(1-V('tab',b('tablette'))));this.liens();
   for(const k of['g','d','cg','cd'])this.rot(`aerateur_${k}_lames`,X,.32*V('ae'+k,b('aerateur_'+k)));

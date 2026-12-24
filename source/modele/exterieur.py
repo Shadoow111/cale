@@ -96,7 +96,7 @@ def construire_ext(racine):
     N={}
     for s,x in (('d',1),('g',-1)):
         N['pav_'+s]=noeud('porte_av_'+s,X,(.80*x,.86,.6)); N['par_'+s]=noeud('porte_ar_'+s,X,(.80*x,-.195,.6))
-    N['hayon']=noeud('hayon',X,(0,-1.27,1.375)); N['capot']=noeud('capot',X,(0,1.10,.965))
+    N['hayon']=noeud('hayon',X,(0,-1.125,1.372)); N['capot']=noeud('capot',X,(0,1.10,.965))
     def pd(o): # recale un objet global dans le repère de son parent
         o.data.transform(monde(o.parent).inverted()); return o
     def poser2(nom,Dn,m,cle=None,**k):
@@ -147,7 +147,7 @@ def construire_ext(racine):
             z.parent=N[cle] if cle else X
             if cle: pd(z)
         return o,q
-    demi('peau_hayon',D['hayon'],'peinture','hayon',rebord=.04); demi('dos_hayon',D['hayon'],'plastique','hayon',sens=-1,deport=.04)
+    demi('peau_hayon',D['hayon'],'peinture','hayon',rebord=.04); demi('dos_hayon',D['hayon'],'plastique_grain','hayon',sens=-1,deport=.04)
     demi('lunette_n',DH['lun'],'noir_verre','hayon',rebord=.02); demi('lunette',DH['lu'],'vitre_teintee','hayon')
     L=[]
     for k in range(9): # fils de dégivrage
@@ -170,10 +170,19 @@ def construire_ext(racine):
         a=abs(x)/.575; yf=-1.10-.035*a**2; yr=-1.505+.075*a**2.5; zf=float(T_.z(np.array([min(abs(x),.56)]),np.array([yf]))[0])-.03*max(0,a-.92)/.08; zr=1.340-.038*a**2.2
         S.append([(x,yf,zf-.006),(x,yf-.02,zf+.0035),(x,(yf+yr)/2,(zf+zr)/2+.010),(x,yr+.02,zr+.004),(x,yr,zr-.002),(x,yr+.004,zr-.014),(x,yr+.10,zr-.022),(x,yf-.05,zf-.03)])
     grille('becquet',np.array(S)-np.array(N['hayon'].location),'noir_laque',N['hayon'],ferme_v=True,bouchons=True,angle=35)
+    # raccord extérieur entre l'aile et le montant arrière : les deux bords sont appariés par abscisse
+    ta=np.linspace(0,1,34); ua=[hu(8.0+1.62*t) for t in ta]; ub=np.linspace(B.uv((-1.21,1.13),(1,2),.10,.92)[0],kh[0],34)
+    A=H.points(ua,[hv(.004)]*34); Na=H.normales(ua,[hv(.004)]*34); Bh=B.points(ub,[vm]*34); Nb=B.normales(ub,[vm]*34); S=[]
+    for a,n_a,b_,n_b in zip(A,Na,Bh,Nb):
+        S.append([a-n_a*.0015+np.array([0,0,.010]),a-n_a*.0010,a*.75+b_*.25-np.array([0,0,.0015]),a*.4+b_*.6,b_*.85+a*.15,b_-n_b*.0010])
+    k=np.array(S); nz=np.cross(k[20,3]-k[10,3],k[15,4]-k[15,2])[2]
+    if nz>0: S=S[::-1]
+    o=grille('raccord_aile',S,'peinture',X,angle=60,inv=False); miroir(o,'raccord_aile_g',X); bord_coffre=[k[-1,4],k[-1,3],k[-1,2]]
+    bord_coffre=[q-np.array([0,-.012,.024]) for q in bord_coffre]
     # joint de caoutchouc tout autour de l'ouverture du coffre
-    def suit(S,L): L=np.array(L); return list(S.points(L[:,0],L[:,1])-S.normales(L[:,0],L[:,1])*.016)
-    j_bas=suit(B,g(R_,[(0.0005,.668),(.15,.668),(.30,.668),(.45,.668),(.592,.668),(.648,.708),(.676,.80),(.670,.90),(.664,.975)])); j_cote=suit(H,[(hu(9.56),hv(t)) for t in np.linspace(.03,.93,9)]); j_haut=suit(H,[(hu(a),hv(.985)) for a in (9.75,10.2,10.7,11.2,11.7,12)])
-    P=np.array(j_bas+j_cote+j_haut); P=np.vstack([P,(P*[-1,1,1])[::-1][1:-1]]); tube('joint_coffre',P,.0085,'caoutchouc',X,n=8,ferme=True,lissage=3)
+    def suit(S,L,e=.016): L=np.array(L); return list(S.points(L[:,0],L[:,1])-S.normales(L[:,0],L[:,1])*e)
+    j_bas=suit(B,g(R_,[(0.0005,.668),(.15,.668),(.30,.668),(.45,.668),(.592,.668),(.648,.708),(.676,.80),(.670,.90),(.664,.975)]),.031); j_cote=suit(H,[(hu(9.63),hv(t)) for t in np.linspace(.03,.93,9)]); j_haut=suit(H,[(hu(a),hv(.985)) for a in (9.75,10.2,10.7,11.2,11.7,12)])
+    P=np.array(j_bas+bord_coffre+j_cote+j_haut); P=np.vstack([P,(P*[-1,1,1])[::-1][1:-1]]); tube('joint_coffre',P,.0115,'caoutchouc',X,n=10,ferme=True,lissage=3)
     c=N['hayon'].location
     boite('feu_stop3',(.30,.006,.010),(0,-1.478-c[1],1.325-c[2]),'feu_stop3',N['hayon'],r=.002)
     # antenne requin
@@ -194,13 +203,13 @@ def construire_ext(racine):
         uv=densifie([f(p) for p in pts],.02,fermer); 
         if fermer: uv.append(uv[0])
         u=[a for a,b in uv];v=[b for a,b in uv]; P_=S.points(u,v);n_=S.normales(u,v); o=joint('joint',P_,X,w,n_,m); miroir(o,'joint_g',X)
-    ligne(B,S_,DAV[:-1]+[(-.218,.985)],X); ligne(B,S_,DAR[3:],X); ligne(B,R_,[(.655,1.06),(.655,.98),(.668,.80),(.640,.71),(.590,.672),(.3,.672),(0.001,.672)],X)
+    ligne(B,S_,DAV[:-1]+[(-.218,.985)],X); ligne(B,S_,DAR[3:],X); ligne(B,lambda p:p,[(kh[0],vm*.999),kh]+g(R_,[(.668,.80),(.640,.71),(.590,.672),(.3,.672),(0.001,.672)]),X)
     ligne(B,S_,[(1.62,.80),(1.585,.70),(1.575,.64)],X,w=.003); ligne(B,S_,[(-1.60,.88),(-1.615,.70),(-1.60,.60)],X,w=.003)
     q=[(a,b) for a,b in cap]+[cap[0]]; q=densifie(q,.03,False); q=np.array(q); joint('joint_capot',C_.points(q[:,0],q[:,1]),X,.005,C_.normales(q[:,0],q[:,1]))
     # joint de vitrage au bas des glaces
     u=np.linspace(hu(3.9),hu(8.7),60); P_=H.points(u,[.004]*60); n_=H.normales(u,[.004]*60); P_=P_+n_*.002
     # une partie par porte (elle suit la porte), le reste sur la caisse
-    for cle,a,b in ((None,9,.862),('pav',.855,-.190),('par',-.202,-1.20),(None,-1.205,-9)):
+    for cle,a,b in ((None,9,.862),('pav',.855,-.190),('par',-.202,-1.185)):
         k=[i for i in range(60) if b<=P_[i][1]<=a]
         if len(k)<2: continue
         o=joint('lecheur',P_[k],X,.016,n_[k],'plastique'); miroir(o,'lecheur_g',N[cle+'_g'] if cle else X)
