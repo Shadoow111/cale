@@ -1,11 +1,8 @@
 {
- "version": 7,
+ "version": 8,
  "octets": 5055540,
- "sha256": "d82bfa0f528958afab21ac56a756cc5d0e2972d494d217c0177585528353f4c4",
+ "sha256": "b7340b40bb2d89b00d2119d4484a48eb4b1b7a6c350e10065c8188b5652ec4e4",
  "nouveautes": [
-  "Portes, bouts de planche et pieds de planche refaits d'après des photos de la vraie Clio 6 : plus de pièces qui flottent",
-  "Manette du capot refaite et bien encastrée dans la garniture",
-  "Coffre : plus de fente ni de pièces qui traversent la carrosserie, joint et seuil ajoutés",
-  "Commandes de porte : la caméra vise maintenant le bon endroit"
+  "Nouvelle adresse de l’appli : les mises à jour arrivent maintenant de shadoow111.github.io/cale"
  ]
 }

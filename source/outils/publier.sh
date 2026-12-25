@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Met en ligne l'APK et sa page dans le dépôt public Shadoow111/permis-clio. Usage : outils/publier.sh <numéro de version>
+# Met en ligne l'APK et sa page dans le dépôt public Shadoow111/cale. Usage : outils/publier.sh <numéro de version>
 set -euo pipefail
 V=${1:?numéro de version}; cd "$(dirname "$0")/.."; D=.publication
 # un numéro annoncé différent de celui du fichier bloquerait la mise à jour dans l'appli
 R=$(~/.local/share/android-sdk/build-tools/35.0.0/aapt2 dump badging apk/permis-clio.apk | grep -o "versionCode='[0-9]*'" | tr -dc 0-9); [ "$R" = "$V" ] || { echo "l'APK est en version $R, pas $V"; exit 1; }
-[ -d $D/.git ] || git clone -q git@github.com:Shadoow111/permis-clio.git $D
+[ -d $D/.git ] || git clone -q git@github.com:Shadoow111/cale.git $D
 git -C $D config user.name Shadoow111; git -C $D config user.email 120816537+Shadoow111@users.noreply.github.com
 cp -r publication/. $D/; cp apk/permis-clio.apk LICENSE.md $D/; touch $D/.nojekyll
 sed -i "s/VERSION/$V/;s/TAILLE/$(python3 -c "import os;print(f'{os.path.getsize(\"apk/permis-clio.apk\")/1e6:.1f}'.replace('.',','))")/" $D/index.html
@@ -21,4 +21,4 @@ if grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|[A-Za-z0-9._]+
 git -C $D add -A; git -C $D diff --cached --quiet && { echo "déjà en ligne"; exit; }
 git -C $D commit -qm "Calé, version $V
 
-${SIGNATURE:-}"; git -C $D push -q origin HEAD:main; echo "publié : https://shadoow111.github.io/permis-clio/"
+${SIGNATURE:-}"; git -C $D push -q origin HEAD:main; echo "publié : https://shadoow111.github.io/cale/"

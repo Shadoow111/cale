@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 Shadoow111 (https://github.com/Shadoow111/permis-clio)
+Required Notice: Copyright 2026 Shadoow111 (https://github.com/Shadoow111/cale)
 
 Required Notice: Calé, créé par Shadoow111 / Calé, created by Shadoow111
 
