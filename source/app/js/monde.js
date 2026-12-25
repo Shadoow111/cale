@@ -40,7 +40,7 @@ export function monde(scene){
  // reflet du plateau laqué, atténué vers le bord
  const reflet=new Reflector(new T.CircleGeometry(R_PLATEAU-.02,64),{textureWidth:512,textureHeight:512,clipBias:.002,multisample:0,shader:{name:'reflet',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},force:{value:.30}},
   vertexShader:'uniform mat4 textureMatrix;varying vec4 u;varying vec3 w;void main(){u=textureMatrix*vec4(position,1.);w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform sampler2D tDiffuse;uniform float force;varying vec4 u;varying vec3 w;void main(){vec2 p=u.xy/u.w;vec3 c=vec3(0.);float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float k=1./(1.+float(i*i+j*j));c+=texture2D(tDiffuse,p+vec2(float(i),float(j))*.0036).rgb*k;s+=k;}c/=s;vec3 v=normalize(cameraPosition-w);float f=mix(force,.75,pow(1.-abs(v.y),4.));gl_FragColor=vec4(c,f);
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float force;varying vec4 u;varying vec3 w;void main(){vec2 p=u.xy/u.w;vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,i==0||i==3?-1.:1.);c+=texture2D(tDiffuse,p+o*vec2(.0024,.0022)).rgb;}c*=.25;vec3 v=normalize(cameraPosition-w);float f=mix(force,.75,pow(1.-abs(v.y),4.));gl_FragColor=vec4(c,f);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }`}});reflet.material.transparent=true;reflet.material.depthWrite=false;reflet.material.polygonOffset=true;reflet.material.polygonOffsetFactor=-1;reflet.rotateX(-Math.PI/2);reflet.position.y=.0015;reflet.renderOrder=0;reflet.visible=false;g.add(reflet);

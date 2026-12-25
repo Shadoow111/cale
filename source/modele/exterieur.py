@@ -72,7 +72,7 @@ def construire_ext(racine):
     feui=g(R_,[(.60,.982),(.475,.982),(.445,.934),(.475,.882),(.60,.882),(.630,.934)])
     kh=R_((.655,.98)); hayon=[(um,vm*1.1),(kh[0],vm*1.1),kh]+g(R_,[(.668,.80),(.640,.71),(.590,.672),(0,.672)])
     trappe=g(S_,[(-1.275,.955),(-1.285,.985),(-1.31,.998),(-1.42,1.0),(-1.445,.985),(-1.455,.955),(-1.445,.86),(-1.43,.835),(-1.40,.825),(-1.32,.825),(-1.295,.835),(-1.285,.86)])
-    diff=g(R_,[(0,.425),(.63,.425),(.70,.30),(.735,.20),(0,.20)]); diff=[(a,max(b,0)) for a,b in diff]; diff[3]=(diff[3][0],0);diff[4]=(um,0)
+    diff=g(R_,[(0,.468),(.625,.458),(.70,.290),(.735,.20),(0,.20)]); diff=[(a,max(b,0)) for a,b in diff]; diff[3]=(diff[3][0],0);diff[4]=(um,0)
     P=[('arche_av',arc(AXE,.362)),('arche_ar',arc(-AXE,.362)),('passage_av',arc(AXE,.420)),('passage_ar',arc(-AXE,.420)),('phare',phare),('drlp',drlp),('calandre',calandre),('grillb',grillb),('feu',feu),('feui',feui),('trappe',trappe),('porte_av',g(S_,DAV)),('porte_ar',g(S_,DAR)),('hayon',hayon),('diff',diff)]
     D=decoupe(B,P,.026)
     # ---------- partie haute
@@ -282,7 +282,7 @@ def construire_ext(racine):
     o=objet('nid',Vv,Ff,'plastique_brillant',X); o['angle']=25
     p,n=pt(B,F_,(0.0005,.562),-.004); logo('logo_av',.168,'chrome',X,repere(p,(0,1,.0)),.008)
     p,n=pt(B,F_,(0.0005,.375),.002); boite('radar',(.085,.012,.062),tuple(p),'noir_laque',X,(0,0,0),r=.006)
-    p,n=pt(B,F_,(0.0005,.300),.004); q=noeud('plaque_av',X,tuple(p+np.array([0,.006,0]))); boite('pl_av',(.52,.006,.11),(0,0,0),'plaque_blanche',q,r=.004); icone('pl_av_t','plaque',(.515,.107),(0,.0036,0),q,(0,0,math.pi))
+    p,n=pt(B,F_,(0.0005,.300),.004); q=noeud('plaque_av',X,tuple(p+np.array([0,.006,0]))); boite('pl_av',(.52,.006,.11),(0,0,0),'plaque_blanche',q,r=.004); icone('pl_av_t','plaque',(.520,.110),(0,.0036,0),q,(0,0,math.pi))
     # ---------- arrière
     poser2('feu_fond',D['feu'],'noir_optique',deport=-.03); poser2('feu_glace',D['feu'],'glace_rouge',deport=.004,rebord=.034)
     demi('feui_fond',D['feui'],'noir_optique','hayon',deport=-.025); demi('feui_glace',D['feui'],'glace_rouge','hayon',deport=.004,rebord=.029)
@@ -296,13 +296,13 @@ def construire_ext(racine):
     bandeau('feu_position_ari',g(R_,[(.605,.962),(.480,.962),(.462,.935)]),.016,'feu_position_ar','hayon'); bandeau('feu_recul',g(R_,[(.600,.930),(.490,.930)]),.018,'feu_recul','hayon'); bandeau('feu_brouillard_ar',g(R_,[(.595,.902),(.492,.902)]),.014,'feu_brouillard_ar','hayon')
     demi('diffuseur',D['diff'],'plastique_grain',deport=-.004); 
     for s,x in (('d',1),('g',-1)):
-        for m,uv,w,d in (('chrome_sombre',[(.42,.322),(.60,.318),(.71,.326)],.010,.014),('catadioptre',[(.50,.352),(.60,.350),(.70,.356)],.018,.004)):
+        for m,uv,w,d in (('gris_satin',[(.415,.318),(.445,.338),(.60,.338),(.685,.342)],.009,.012),('catadioptre',[(.47,.320),(.60,.320),(.675,.322)],.018,.006)):
             o=panneau('b',decoupe_bande(B,g(R_,uv),w),m,None,deport=d,rebord=d+.004)
             if x<0: q=miroir(o);bpy.data.objects.remove(o);o=q
             o.name=('catadioptre_' if m=='catadioptre' else 'jonc_')+s;o.parent=X
-        boite('radar_ar',(.018,.004,.018),(.24*x,-1.925,.335),'noir_laque',X,r=.004)
-    boite('bavolet',(.90,.03,.04),(0,-1.868,.292),'plastique_brillant',X,(-.25,0,0),r=.012)
-    p,n=pt(B,R_,(0.0005,.545),.0); p=np.array([0,B.points([um],np.linspace(0,vm,40)[8:30][:1])[0][1] if False else min(q_[1] for q_ in B.points([um]*20,[R_((0.0005,z_))[1] for z_ in np.linspace(.49,.60,20)]))-.006,.545]); q=noeud('plaque_ar',X,tuple(p)); boite('pl_ar',(.52,.006,.11),(0,-.002,0),'plaque_blanche',q,r=.004); icone('pl_ar_t','plaque',(.515,.107),(0,-.0056,0),q)
+        boite('radar_ar',(.018,.004,.018),(.28*x,tuple(pt(B,R_,(.28,.392),.0)[0])[1]-.002,.392),'noir_laque',X,r=.004)
+    dessous(X,B,R_,pt)
+    p,n=pt(B,R_,(0.0005,.545),.0); p=np.array([0,B.points([um],np.linspace(0,vm,40)[8:30][:1])[0][1] if False else min(q_[1] for q_ in B.points([um]*20,[R_((0.0005,z_))[1] for z_ in np.linspace(.49,.60,20)]))-.006,.545]); q=noeud('plaque_ar',X,tuple(p)); boite('pl_ar',(.52,.006,.11),(0,-.002,0),'plaque_blanche',q,r=.004); icone('pl_ar_t','plaque',(.520,.110),(0,-.0056,0),q)
     for x in (-.12,.12): boite('feu_plaque',(.05,.012,.006),(x,-1.970,.652),'feu_plaque',X,r=.002)
     q=noeud('bouton_hayon',X,(0,-1.966,.668)); boite('bh',(.075,.018,.012),(0,0,0),'noir_laque',q,r=.004)
     p,n=pt(B,R_,(0.0005,.955),.002); p=p-np.array(N['hayon'].location); logo('logo_ar',.105,'chrome_sombre',N['hayon'],repere(p,n),.004)
@@ -345,11 +345,42 @@ def construire_ext(racine):
     for s,x in (('d',1),('g',-1)):
         for a,y in (('av',AXE),('ar',-AXE)):
             roue(f'roue_{a}_{s}',X,(.762*x,y,RAY),x)
-            S=[[(xx*x,q_[0],q_[1]) for q_ in cercle(y,RAY,.375,-.35,math.pi+.35,22)] for xx in (.50,.845)]; grille('pareboue',S,'noir_mat',X)
-            V=[(.50*x,*q_) for q_ in cercle(y,RAY,.375,-.35,math.pi+.35,22)]; objet('fond_boue',V,[tuple(range(22))],'noir_mat',X)
-    boite('soubassement',(1.36,3.44,.03),(0,.08,.215),'noir_mat',X,r=0)
+            a0,a1=(-.12,math.pi+.35) if y>0 else (-.35,math.pi-.06)
+            S=[[(xx*x,q_[0],q_[1]) for q_ in cercle(y,RAY,.375,a0,a1,22)] for xx in (.50,.845)]; grille('pareboue',S,'noir_mat',X)
+            V=[(.50*x,*q_) for q_ in cercle(y,RAY,.375,a0,a1,22)]; objet('fond_boue',V,[tuple(range(22))],'noir_mat',X)
+    boite('soubassement',(1.36,3.44,.02),(0,.08,.220),'noir_mat',X,r=0)
     # pare-chocs : fermeture basse
     return X,N,B,H,pt,F_,S_,R_
+
+def dessous(X,B,R_,pt):
+    """Bas de pare-chocs moulé d'une pièce (relief en trapèze, d'après photo) et organes visibles sous la caisse."""
+    # relief central : profil suivi d'un bord à l'autre, retourné sous la voiture jusqu'au plancher
+    def haut(x): return float(np.interp(abs(x),[0,.335,.425,.70],[.352,.350,.304,.300]))
+    xs=np.unique(np.r_[np.linspace(-.695,.695,57),[-.335,.335,-.425,.425]]); S=[]
+    for x in xs:
+        z=haut(x); a=max(abs(x),.0005); y=lambda h: pt(B,R_,(a,h),.0)[0][1]; s=.024*np.interp(abs(x),[0,.43,.62,.695],[1,.8,.45,.1])
+        S.append([(x,y(z)+.004,z+.004),(x,y(z)-s*.75,z+.001),(x,y(z-.012)-s,z-.010),(x,y(.292)-s*.85,.290),(x,y(.285)-s*.5,.274),(x,y(.285)+.03,.264),(x,-1.72,.246),(x,-1.60,.236)])
+    grille('ds_bas_parechocs',S,'plastique',X,angle=28)
+    # fond moulé : carénages latéraux nervurés, tôle sous moteur, tunnel et ligne d'échappement
+    U=noeud('dessous',X)  # masqué par l'appli quand la caméra est trop haute pour le voir
+    for s in (1,-1):
+        boite('ds_carenage',(.43,1.86,.016),(.445*s,.02,.205),'plastique_grain',U,r=.006)
+        for i in range(4): boite('ds_nervure',(.014,1.74,.010),((.30+i*.095)*s,.02,.195),'plastique_grain',U,r=.003,seg=1)
+        for y in (-.80,-.30,.30,.84): tour('ds_vis',[(0,.004),(.009,.003),(.011,0)],'alu_brut',U,n=10,loc=(.62*s,y,.197),rot=(math.pi,0,0))
+        # bras arrière, ressort et amortisseur
+        tube('ds_bras_tire',[(.52*s,-.86,.212),(.56*s,-1.10,.215),(.60*s,-AXE,.275)],.026,'plastique',U,n=10,lissage=8)
+        tube('ds_ressort',[((.47+.045*math.cos(t))*s,-1.22+.045*math.sin(t),.215+t*.0020) for t in np.linspace(0,8*math.pi,64)],.0065,'caoutchouc2',U,n=6)
+        tube('ds_triangle',[(.30*s,AXE-.10,.232),(.46*s,AXE-.02,.226),(.62*s,AXE,.236)],.020,'plastique',U,n=8,lissage=6)
+    tube('ds_essieu',[(-.55,-1.06,.216),(0,-1.05,.208),(.55,-1.06,.216)],.032,'plastique',U,n=12,lissage=8)
+    boite('ds_tole_moteur',(1.06,.78,.014),(0,1.36,.205),'plastique_grain',U,r=.006)
+    for i in range(6): boite('ds_ouie',(.30,.014,.008),(0,1.12+i*.045,.197),'noir_mat',U,r=.002,seg=1)
+    boite('ds_trappe_vidange',(.22,.16,.008),(.26,1.44,.197),'plastique',U,r=.004)
+    boite('ds_ecran_thermique',(.30,2.00,.006),(0,-.08,.208),'alu_brut',U,r=.002)
+    tube('ds_echappement',[(.06,.98,.232),(.0,.60,.196),(0,.0,.192),(.0,-.70,.192),(.05,-1.00,.188),(.02,-1.30,.200),(-.10,-1.44,.222)],.024,'alu',U,n=12,lissage=8)
+    boite('ds_silencieux_av',(.13,.40,.065),(0,.22,.196),'alu_brut',U,r=.030,seg=3)
+    boite('ds_silencieux',(.66,.20,.085),(-.04,-1.55,.226),'noir_mat',U,r=.045,seg=3)
+    tube('ds_sortie',[(-.35,-1.55,.228),(-.45,-1.60,.228),(-.47,-1.72,.228),(-.47,-1.80,.226)],.022,'noir_mat',U,n=12,lissage=6)
+    boite('ds_reservoir',(.86,.40,.030),(0,-.74,.203),'plastique_grain',U,r=.020)
 
 def decoupe_bande(S, uv, w):
     """Bande étroite le long d'une polyligne (u,v)."""

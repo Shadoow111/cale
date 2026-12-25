@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {matieres,PEINTURES} from './matieres.js';
-import {atlas} from './symboles.js';
+import {atlas} from './symboles.js'; import {plaque,cadrer} from './plaque.js';
 import {combine,central,ZONES} from './ecrans.js';
 import {Miroirs} from './miroirs.js';
 import {Lots} from './lots.js'; import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
@@ -27,7 +27,7 @@ export class Voiture{
   R.traverse(o=>{ if(o.name)this.n[o.name]=o;
    if(o.isMesh){const k=o.material.name;if(k=='miroir')mir.push(o);else if(M[k])o.material=M[k];else manque.add(k);
     const v=/vitre|glace_|icones|bocal/.test(k);o.castShadow=!v;o.receiveShadow=!v&&!/^(ecran|peinture)/.test(k);if(/glace_/.test(k))o.renderOrder=2;if(/vitre/.test(k))o.renderOrder=3;
-    if(k=='icones'){const p=/^plaque_|trappe/.test(o.parent.name);if(p)o.material=this.icExt||(this.icExt=Object.assign(M.icones.clone(),{emissiveIntensity:0}))}}
+    if(k=='icones'){if(/^plaque_/.test(o.parent.name)){cadrer(o.geometry);o.material=this.plq||(this.plq=plaque());return}const p=/trappe/.test(o.parent.name);if(p)o.material=this.icExt||(this.icExt=Object.assign(M.icones.clone(),{emissiveIntensity:0}))}}
   }); if(manque.size)console.log('matières manquantes',[...manque].join());
   // géométries indexées en flottants 16 bits : inutile ici, on borne seulement le recalcul des matrices
   for(const k in this.n){const o=this.n[k];o.userData.p0=o.position.clone();o.userData.q0=o.quaternion.clone()}

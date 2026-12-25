@@ -1,10 +1,11 @@
 {
- "version": 10,
- "octets": 5104692,
- "sha256": "fe8bb49a0522c6244a62b0d64b0ee3b60930fa7ec2371507bef2df368a3ffa5e",
+ "version": 11,
+ "octets": 5243956,
+ "sha256": "b1c1459bfb917c5b4842bd77d2b5dd09b755e456ca172cc69cbf70bb9be19406",
  "nouveautes": [
-  "Conduite : nouvelle barre de volant sous le compteur, glisse à gauche ou à droite pour tourner",
-  "Décor de conduite refait : rue avec commerces, arbres et lampadaires, campagne, collines, ombres au sol, fenêtres éclairées la nuit",
-  "Vue extérieure : les lumières du plafond ne cachent plus la voiture quand on regarde d’en haut"
+  "Conduite : les pédales répondent dès l’appui, et l’écran dit pourquoi quand accélérer n’a pas d’effet",
+  "Conduite : un bandeau indique ce que fait la voiture, l’embrayage remonte tout seul quand tu accélères",
+  "Décor plus réaliste : feuillages, herbes, façades, vitres, voitures garées et lumière",
+  "Voiture : plaques au format français, bas de pare-chocs et dessous refaits"
  ]
 }

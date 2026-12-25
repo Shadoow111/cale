@@ -1,0 +1,8 @@
+// Images de l'extérieur, du moteur et de la nuit sans carte graphique. DIST=dossier node outils/lent_ext.mjs
+import {chromium} from 'playwright';import http from 'http';import fs from 'fs';import path from 'path';
+const D=process.env.DIST||'dist',ty={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',woff2:'font/woff2'};
+const s=http.createServer((q,r)=>{const f=path.join(D,q.url.split('?')[0].replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{r.statusCode=e?404:200;r.setHeader('content-type',ty[f.split('.').pop()]||'application/octet-stream');r.end(d)})}).listen(0);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:412,height:860},deviceScaleFactor:1});await p.goto(`http://localhost:${s.address().port}/`);await p.waitForFunction(()=>window.permis,null,{timeout:90000});
+console.log(D.split('/').pop(),JSON.stringify(await p.evaluate(async()=>{const{sc,V,D}=permis,gl=sc.r.getContext(),px=new Uint8Array(4),fin=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);D.opt.anim=false;sc.calme=true;sc.visible=false;document.querySelector('[data-o=voiture]').click();const im=()=>{const a=performance.now();sc.reveil(500);sc.t0=a-40;sc.image(a);fin();return Math.round(performance.now()-a)};sc.ratio=1;for(let i=0;i<3;i++)im();const cab=im();
+ const O={cabine:cab};for(const v of['ext','mot','cof']){sc.va(v,true);sc.traj=null;for(let i=0;i<3;i++)im();O[v]=[im(),im(),im(),im()]}{const a=performance.now();sc.net=1.6;sc.pose0=9;sc.fini=false;sc.r.setPixelRatio(1);sc.taille();im();O.taille=Math.round(performance.now()-a)}return O})));await b.close();s.close();
