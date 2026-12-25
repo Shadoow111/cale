@@ -1,4 +1,3 @@
-Plage arrière : elle ne traverse plus la carrosserie quand le coffre est grand ouvert
-Pare-brise : la planche de bord et les garnitures ne dépassent plus à travers les montants
-Bas de pare-brise refait, sans vide entre l'aile, le capot et le montant
-Rétroviseurs : nouveau bras fixé à la porte, coque plus arrondie
+Conduite : nouvelle barre de volant sous le compteur, glisse à gauche ou à droite pour tourner
+Décor de conduite refait : rue avec commerces, arbres et lampadaires, campagne, collines, ombres au sol, fenêtres éclairées la nuit
+Vue extérieure : les lumières du plafond ne cachent plus la voiture quand on regarde d’en haut

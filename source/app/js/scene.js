@@ -80,7 +80,7 @@ export class Scene{
   if(this.apres&&(!bouge||this.nb%2==0))this.apres()}
  // --- toucher
  // conduite : la piste remplace le salon
- conduire(v){const e=this.v.e;if(v&&!this.piste)this.piste=new Piste(this.s);if(this.piste)this.piste.montre(v);this.m.montre(!v);this.enPiste=v;e.piste=v;this.cam.far=v?900:400;this.cam.near=v?.05:.03;e.plan=v?this.piste.plan:null;if(v){e.pose=this.piste.depart();this.piste.ici=47;this.nb=0}else{e.v=0;e.volantA=0;e.pose={x:0,z:0,h:0}}this.nuit(e.nuit);this.r.shadowMap.needsUpdate=true}
+ conduire(v){const e=this.v.e;if(v&&!this.piste)this.piste=new Piste(this.s,this.r);if(this.piste)this.piste.montre(v);this.m.montre(!v);this.enPiste=v;e.piste=v;this.cam.far=v?900:400;this.cam.near=v?.05:.03;e.plan=v?this.piste.plan:null;if(v){e.pose=this.piste.depart();this.piste.ici=47;this.nb=0}else{e.v=0;e.volantA=0;e.pose={x:0,z:0,h:0}}this.nuit(e.nuit);this.r.shadowMap.needsUpdate=true}
  gestes(){const el=this.cv,P=new Map();let pr=null,d0=0,dep=0,t0=0,x0=0,y0=0;
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);this.touchee=true;this.jeton=(this.jeton||0)+1;this.traj&&(this.traj.fin(),this.traj=null);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size==1){pr=null;if(this.int&&this.surPrise&&!this.enPiste){const c=this.candidats(e.clientX,e.clientY).slice(0,9).find(q=>PRISES.test(q.n));if(c&&this.surPrise('debut',c.n,0,0))pr=c.n}dep=0;t0=performance.now();x0=e.clientX;y0=e.clientY}else{if(pr){this.surPrise('fin',pr,0,0,false);pr=null}dep=99;d0=0}this.reveil()});
   el.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;dep=Math.max(dep,Math.hypot(e.clientX-x0,e.clientY-y0));this.reveil();

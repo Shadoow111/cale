@@ -44,8 +44,8 @@ export function monde(scene){
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }`}});reflet.material.transparent=true;reflet.material.depthWrite=false;reflet.material.polygonOffset=true;reflet.material.polygonOffsetFactor=-1;reflet.rotateX(-Math.PI/2);reflet.position.y=.0015;reflet.renderOrder=0;reflet.visible=false;g.add(reflet);
- // plafond : grands panneaux lumineux (vus dans les reflets de la carrosserie)
- const pan=new T.MeshBasicMaterial({color:new T.Color(5.3,5.3,5.3),side:T.DoubleSide}),pan2=new T.MeshBasicMaterial({color:new T.Color(2.6,2.65,2.75),side:T.DoubleSide});
+ // plafond : grands panneaux lumineux (vus d'en dessous et dans les reflets de la carrosserie ; invisibles d'en haut, la caméra peut passer au-dessus)
+ const pan=new T.MeshBasicMaterial({color:new T.Color(5.3,5.3,5.3)}),pan2=new T.MeshBasicMaterial({color:new T.Color(2.6,2.65,2.75)});
  const plaf=new T.Group();g.add(plaf);
  const P=(w,l,X,Y,Z,m,rx=Math.PI/2,ry=0)=>{const q=new T.Mesh(new T.PlaneGeometry(w,l),m);q.rotation.set(rx,ry,0,'YXZ');q.position.set(X,Y,Z);plaf.add(q);return q};
  P(1.1,6.4,-1.5,5.2,0,pan);P(1.1,6.4,1.5,5.2,0,pan);for(const s of[-1,1]){P(.55,5.2,s*4.6,4.3,0,pan2,Math.PI/2,s*.7);P(6,.5,0,4.4,s*6.2,pan2,Math.PI/2)}

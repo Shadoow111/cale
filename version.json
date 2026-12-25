@@ -1,11 +1,10 @@
 {
- "version": 9,
- "octets": 5100596,
- "sha256": "3ba41ff09c4f74c7891b39eb8db9939f7b3561e91c5260bfd5ac8f4277c20074",
+ "version": 10,
+ "octets": 5104692,
+ "sha256": "fe8bb49a0522c6244a62b0d64b0ee3b60930fa7ec2371507bef2df368a3ffa5e",
  "nouveautes": [
-  "Plage arrière : elle ne traverse plus la carrosserie quand le coffre est grand ouvert",
-  "Pare-brise : la planche de bord et les garnitures ne dépassent plus à travers les montants",
-  "Bas de pare-brise refait, sans vide entre l'aile, le capot et le montant",
-  "Rétroviseurs : nouveau bras fixé à la porte, coque plus arrondie"
+  "Conduite : nouvelle barre de volant sous le compteur, glisse à gauche ou à droite pour tourner",
+  "Décor de conduite refait : rue avec commerces, arbres et lampadaires, campagne, collines, ombres au sol, fenêtres éclairées la nuit",
+  "Vue extérieure : les lumières du plafond ne cachent plus la voiture quand on regarde d’en haut"
  ]
 }

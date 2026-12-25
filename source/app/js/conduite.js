@@ -9,10 +9,11 @@ export function conduire(scene,finir){sc=scene;V=sc.v;fini=finir;const e=V.e;V.r
  Z.innerHTML=`<div class="tete-r"><div class="dit" role="status" aria-live="polite"></div><button class="rond" data-b="fin" aria-label="Quitter la conduite">${fl('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
  <div class="oeil"><button data-o="g" aria-label="Regarder à gauche">${fl('<path d="M15 5l-7 7 7 7"/>')}</button><button data-o="r" aria-label="Regarder le rétroviseur intérieur">${fl('<path d="M4 8h16v6q0 2-2 2H6q-2 0-2-2zM12 8V4"/>')}</button><button data-o="v" aria-label="Changer de vue">${fl('<path d="M3 13l2-5q.6-1.500 2-1.500h10q1.400 0 2 1.500l2 5v5h-3v-2H6v2H3z"/>')}</button><button data-o="d" aria-label="Regarder à droite">${fl('<path d="M9 5l7 7-7 7"/>')}</button></div>
  <div class="bord"><canvas id="tdb" width="1024" height="490" role="img" aria-label="Tableau de bord"></canvas>
+ <div class="dir" role="slider" tabindex="0" aria-label="Volant : glisse à gauche ou à droite pour tourner" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">${fl('<path d="M9 5l-6 6 6 6M3 11h11q6 0 6 7"/>')}<em></em><i>${fl('<circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="2.600"/><path d="M2.700 11l6.700.500M21.300 11l-6.700.500M12 14.600V21"/>')}</i>${fl('<path d="M15 5l6 6-6 6M21 11H10q-6 0-6 7"/>')}</div>
  <div class="cde">${b('cg',svg('cligno_g'),'Gauche','cl')}${b('feux',svg('croisement'),'Feux')}${b('route',svg('route'),'Route')}${b('essuie',svg('essuie'),'Essuie')}${b('det',svg('detresse'),'Détresse')}${b('cd',svg('cligno_d'),'Droite','cl')}</div>
  <div class="cde c2">${b('start','<b>START</b>','Moteur')}${b('cein',svg('ceinture'),'Ceinture')}${b('park',svg('frein_p'),'Parking')}${b('aide',svg('limiteur'),'Limiteur')}${b('klax',fl('<path d="M4 10v4h4l6 4V6l-6 4zM18 9q2 3 0 6"/>'),'Klaxon')}</div>
  <div class="pieds">${e.auto?'':ped('embrayage','Embrayage')}<div class="boite ${e.auto?'au':''}">${e.auto?['P','R','N','D','B'].map(x=>`<button data-a="${x}">${x}</button>`).join(''):[7,1,3,5,0,2,4,6].map(x=>`<button data-r="${x}">${x==7?'R':x||'N'}</button>`).join('')}</div>${ped('frein','Frein')}${ped('accel','Accél.')}</div></div>`;
- $('#app').append(Z);sc.va('route',true);lier();sc.surVolant=dx=>{const e=V.e;if(dx===null){e.tientVolant=false;return}e.tientVolant=true;e.volantA=Math.max(-VOLANT_MAX,Math.min(VOLANT_MAX,e.volantA-dx*.021*(1+Math.min(1,Math.abs(e.volantA)*.35))));sc.reveil(300)};
+ $('#app').append(Z);sc.va('route',true);lier();sc.surVolant=dx=>{const e=V.e;if(dx===null){e.tientVolant=false;return}e.tientVolant=true;if(Math.abs(dx)>1)E.aTourne=true;e.volantA=Math.max(-VOLANT_MAX,Math.min(VOLANT_MAX,e.volantA-dx*.021*(1+Math.min(1,Math.abs(e.volantA)*.35))));sc.reveil(300)};
  sc.chaque=tic;V.surEvt=k=>{if(k=='cale')dis('Calé : tu as relâché l’embrayage trop vite. Embrayage à fond, puis START.','non',5,true);if(k=='frein_auto')dis('Frein de stationnement desserré tout seul au départ.','',2.5);if(k=='frein_refus')dis('La voiture ne se libère pas sans ceinture ni avec une porte ouverte.','non',3)};V.surEcran=peindre;V.S='';sc.taille();sc.reveil(1500)}
 export function finir(){if(!Z)return;Z.remove();Z=null;document.documentElement.classList.remove('roule');sc.surVolant=sc.chaque=V.surEvt=V.surEcran=null;V.reset();sc.conduire(false);V.S='';fini()}
 const dis=(t,c='',s=4,f=false)=>{info={t,c,fin:V.t+s};if(f){E.fautes++;vib([60,40,60])}};
@@ -26,6 +27,10 @@ function lier(){const e=V.e,dir=(f)=>{const t=f();if(t)dis(t,'',2.6)};
   const f=x=>{if(x.pointerId!=id)return;id=null;E['tient_'+k]=false;const bref=!bouge&&performance.now()-t0<350;
    // l'embrayage reste au plancher quand on lève le doigt ; un nouvel appui bref le relâche en douceur. Le frein reste serré à l'arrêt.
    if(k=='embrayage'){E.bloc_embrayage=!(bref&&etait)&&e[k]>.6;if(E.bloc_embrayage)e[k]=1}else if(k=='frein'&&!E.tient_accel&&e.vitesse<.8&&!(bref&&etait)&&(e.contact!=2||e.auto)){E.bloc_frein=true;e[k]=1}};p.addEventListener('pointerup',f);p.addEventListener('pointercancel',f)}
+ // volant : la position du doigt sur la barre donne l'angle ; moins de débattement quand la vitesse monte
+ {const d=$('.dir',Z);let id=null;const pos=x=>{const r=d.getBoundingClientRect(),v=(x.clientX-r.left-r.width/2)/(r.width/2-26);E.dir=Math.max(-1,Math.min(1,v));e.tientVolant=true;sc.reveil(500)},f=x=>{if(x.pointerId!=id)return;id=null;E.dir=null;e.tientVolant=false};
+  d.addEventListener('pointerdown',x=>{if(id!==null)return;x.preventDefault();d.setPointerCapture(x.pointerId);id=x.pointerId;E.aTourne=true;vib(8);pos(x)});d.addEventListener('pointermove',x=>{if(x.pointerId==id)pos(x)});d.addEventListener('pointerup',f);d.addEventListener('pointercancel',f);
+  d.addEventListener('keydown',x=>{const s=x.key=='ArrowLeft'?-1:x.key=='ArrowRight'?1:0;if(!s)return;x.preventDefault();E.aTourne=true;E.dir=s*.6;e.tientVolant=true;sc.reveil(500)});for(const n of['keyup','blur'])d.addEventListener(n,()=>{if(id===null){E.dir=null;e.tientVolant=false}})}
  // clignotants : appui bref = trois éclats, appui tenu = le commodo reste enclenché
  for(const[s,n]of[['cg','cligno_g'],['cd','cligno_d']]){const b=$(`[data-b=${s}]`,Z);let t0=0,h=0;b.addEventListener('pointerdown',()=>{t0=1;h=setTimeout(()=>{t0=0;vib(18);dir(()=>V.cmd(n))},260)});const f=()=>{clearTimeout(h);if(t0){t0=0;const d=s=='cg'?-1:1;if(e.cligno&&!e.finCligno){V.cmd(e.cligno<0?'cligno_g':'cligno_d');dis('Clignotant éteint','',1.5)}else{V.cmd(n,'bref');dis('Trois éclats. Garde le doigt appuyé pour qu’il reste.','',2.6)}}};b.addEventListener('pointerup',f);b.addEventListener('pointercancel',()=>{clearTimeout(h);t0=0});b.addEventListener('keydown',x=>{if(x.key=='Enter'||x.key==' ')dir(()=>V.cmd(n))})}
  const A={fin:finir,feux:()=>dir(()=>V.cmd('bague_feux')),route:()=>dir(()=>V.cmd('route')),essuie:()=>dir(()=>V.cmd('essuie')),det:()=>dir(()=>V.cmd('detresse')),start:()=>{const k=e.auto?'frein':'embrayage';if(e.contact!=2&&e[k]<.5){V.cmd('contact',1);dis(e.auto?'Contact mis. Touche d’abord la pédale de frein, puis START.':'Contact mis. Touche d’abord la pédale d’embrayage, puis START.','non',4);return}dir(()=>V.cmd('bouton_start'))},cein:()=>dir(()=>V.cmd('ceinture_c')),park:()=>dir(()=>V.cmd('frein_parking')),aide:()=>{if(e.aide=='off'){V.cmd('vol_mode','limiteur');e.consigne=e.limite||50;e.aideActive=true;dis('Limiteur réglé sur '+e.consigne+' km/h','',2.6)}else dir(()=>V.cmd('vol_mode','off'))},klax:()=>V.cmd('klaxon')};
@@ -36,8 +41,11 @@ function lier(){const e=V.e,dir=(f)=>{const t=f();if(t)dis(t,'',2.6)};
  const agit=b=>{sc.reveil();const d=b.dataset;if(A[d.b])A[d.b]();else if(d.r!==undefined){const r=+d.r,t=V.cmd('levier_vitesse',r);vib(12);if(e.rapport!=r)dis(t,'non',2.6);else if(r)dis(t,'',1.6)}else if(d.a){const t=V.cmd('selecteur_auto',d.a);dis(t,e.rapportAuto==d.a?'':'non',2.4)}else if(d.o=='v'){if(sc.int){sc.va('ext');sc.vue='ext';sc.orb.y=Math.PI;sc.orb.h=.24;sc.orb.d=6.4;sc.traj=null}else oeil()}};
  for(const b of Z.querySelectorAll('[data-o]')){const o=b.dataset.o;if(o=='v')continue;b.addEventListener('pointerdown',x=>{b.setPointerCapture(x.pointerId);oeil(o);if(o=='g')E.vuG=V.t});for(const n of['pointerup','pointercancel'])b.addEventListener(n,()=>oeil())}
  for(const n of['contextmenu','selectstart'])Z.addEventListener(n,x=>x.preventDefault())}
+// angle du volant au bout de la barre : tout le braquage pour manœuvrer, une grande courbe sur route
+const butee=v=>VOLANT_MAX/(1+(v/32)**2);
 // à chaque image : retour des pédales, position sur la piste, fautes, conseils
-function tic(dt){if(!Z)return;const e=V.e,P=sc.piste,p=e.pose;for(const[k,v]of[['embrayage',3.2],['frein',6],['accel',5]])if(!E['tient_'+k]&&!E['bloc_'+k]&&e[k]){
+function tic(dt){if(!Z)return;const e=V.e,P=sc.piste,p=e.pose;if(E.dir!=null){const m=butee(e.vitesse),c=-Math.sign(E.dir)*Math.abs(E.dir)**1.5*m;e.volantA+=Math.max(-dt*11,Math.min(dt*11,c-e.volantA))}
+ for(const[k,v]of[['embrayage',3.2],['frein',6],['accel',5]])if(!E['tient_'+k]&&!E['bloc_'+k]&&e[k]){
   // pied qui remonte tout seul : lent au point de patinage quand la voiture démarre, comme on l'apprend
   const doux=k=='embrayage'&&e.contact==2&&e.rapport&&e.vitesse<9&&e[k]<.82&&e[k]>.26;e[k]=Math.max(0,e[k]-dt*(doux?.22:v))}
  const r=P.repere(p),ville=r.s<245,dro=(()=>{const a=P.at(r.s,0),b=P.at(r.s+1,0);return(b.x-a.x)*-Math.sin(p.h)+(b.z-a.z)*-Math.cos(p.h)>.3})();
@@ -56,12 +64,13 @@ function tic(dt){if(!Z)return;const e=V.e,P=sc.piste,p=e.pose;for(const[k,v]of[[
  if(!e.ceinture&&e.vitesse>10&&Math.floor(V.t*1.3)!=E.b){E.b=Math.floor(V.t*1.3);son('bip')}
  // affichage, dix fois par seconde
  if((E.td=(E.td||0)+dt)<.09)return;E.td=0;for(const b of Z.querySelectorAll('.ped')){const v=+e[b.dataset.p];b.style.setProperty('--p',v.toFixed(2));b.setAttribute('aria-valuenow',Math.round(v*100))}
+ {const d=$('.dir',Z),x=-Math.sign(e.volantA)*Math.min(1,Math.abs(e.volantA)/butee(e.vitesse))**(1/1.5);d.style.setProperty('--x',(E.dir??x).toFixed(3));d.style.setProperty('--a',(-e.volantA).toFixed(2)+'rad');d.setAttribute('aria-valuenow',Math.round((E.dir??x)*100))}
  const on={cg:e.cligno<0||e.detresse,cd:e.cligno>0||e.detresse,feux:e.feuxOn||e.position,route:e.route,essuie:e.essuie,det:e.detresse,start:e.contact==2,cein:e.ceinture,park:e.freinPark,aide:e.aide!='off'};for(const k in on)$(`[data-b=${k}]`,Z).classList.toggle('on',!!on[k]);
  for(const b of Z.querySelectorAll('.boite button'))b.classList.toggle('on',b.dataset.a?b.dataset.a==e.rapportAuto:+b.dataset.r==e.rapport);
  const f=$('.dit',Z);let t,c='';if(info&&V.t<info.fin){t=info.t;c=info.c}else t=conseil(e,r,q,dro);if(f.textContent!=t)f.textContent=t;f.className='dit '+(c||'');f.hidden=!t;
  const ici=cible(e);if(ici!=E.ici){E.ici=ici;for(const b of Z.querySelectorAll('.ici'))b.classList.remove('ici');if(ici)$(ici,Z)?.classList.add('ici')}}
 // prochaine commande à toucher pour partir, mise en évidence à l'écran
-function cible(e){const p=k=>`[data-p=${k}]`,emb=+e.embrayage;if(!e.ceinture)return'[data-b=cein]';const k=e.auto?'frein':'embrayage';if(e.contact!=2)return e[k]>.5?'[data-b=start]':p(k);if(e.vitesse>=1)return'';
+function cible(e){const p=k=>`[data-p=${k}]`,emb=+e.embrayage;if(!e.ceinture)return'[data-b=cein]';const k=e.auto?'frein':'embrayage';if(e.contact!=2)return e[k]>.5?'[data-b=start]':p(k);if(e.vitesse>=1)return E.parti&&!E.aTourne&&e.vitesse>4?'.dir':'';
  if(e.auto){if(/[PN]/.test(e.rapportAuto))return e.frein>.1?'[data-a=D]':p('frein')}else if(!e.rapport)return emb>.5?'[data-r="1"]':p(k);
  if(!E.parti){if(!(e.cligno<0))return'[data-b=cg]';if(!E.vuG)return'[data-o=g]'}return e.auto||emb<.82?p('accel'):p(k)}
 function conseil(e,r,q,dro){const emb=+e.embrayage;
@@ -75,6 +84,7 @@ function conseil(e,r,q,dro){const emb=+e.embrayage;
   return e.auto?'Accélère doucement : le frein se relâche.':emb>.82?'Touche encore l’embrayage : il remonte doucement. Ou glisse le doigt vers le haut.':'Un filet de gaz pendant que l’embrayage remonte.'}
  if(q>0&&q<75&&dro)return q<12?'Arrête-toi à la ligne, puis embrayage.':'Stop devant : freine, rétrograde.';
  const pa=sc.piste.passage-r.s;if(pa>0&&pa<35&&dro)return'Passage piétons : ralentis et observe les trottoirs.';
+ if(E.parti&&!E.aTourne&&e.vitesse>4)return'Pour tourner, glisse le doigt sur la barre du volant.';
  if(!e.auto&&e.vitesse<9&&e.rapport>1&&emb<.3)return'Embrayage, sinon le moteur va caler.';
  if(e.conseil>0)return`Lâche les gaz, embrayage, passe la ${e.rapport+1}e.`;if(e.conseil<0)return`Le moteur force : repasse la ${e.rapport-1}${e.rapport==2?'re':'e'}.`;
  if(e.hors)return'Reviens sur la chaussée.';
