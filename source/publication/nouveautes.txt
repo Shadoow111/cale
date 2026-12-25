@@ -1,1 +1,4 @@
-Nouvelle adresse de l’appli : les mises à jour arrivent maintenant de shadoow111.github.io/cale
+Plage arrière : elle ne traverse plus la carrosserie quand le coffre est grand ouvert
+Pare-brise : la planche de bord et les garnitures ne dépassent plus à travers les montants
+Bas de pare-brise refait, sans vide entre l'aile, le capot et le montant
+Rétroviseurs : nouveau bras fixé à la porte, coque plus arrondie

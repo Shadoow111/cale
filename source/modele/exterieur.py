@@ -192,12 +192,20 @@ def construire_ext(racine):
     ring=[tuple(p) for p in B.T[-1] if p[1]>.80 and p[0]<.80]; 
     som=lambda y:np.interp(y,[.8,.95,1.10,1.248,1.485,1.72,1.90,2.0,2.07],[1.02,1.012,1.0,.982,.945,.893,.838,.805,.778])
     C_=Champ(ring,som,2.3)
-    ext=[(p[0],p[1]) for p in ring[::5]]; ext=[e for e in ext if e[1]>.90]+[(.752,.90),(.735,.965),(.66,1.035),(.55,1.082),(.30,1.132),(0,1.146)]
+    ext=[(p[0],p[1]) for p in ring[::5]]; ext=[e for e in ext if e[1]>.945]+[(.7672,.922),(.752,.940),(.722,.980),(.66,1.035),(.55,1.082),(.30,1.132),(0,1.146)]
     ext=ext+[(-a,b) for a,b in ext[::-1][1:-1]]
     cap=[(0,1.985),(.30,1.975),(.44,1.945),(.53,1.875),(.625,1.72),(.690,1.55),(.728,1.30),(.732,1.10),(.715,1.010),(.66,1.045),(.55,1.090),(.30,1.140),(0,1.154)]; cap=[tuple(q) for q in spline(cap[:10],5)]+cap[10:]; cap=cap+[(-a,b) for a,b in cap[::-1][1:-1]]
     panneau('ailes',decoupe_champ(C_,ext,.045,[cap]),'peinture',X,rebord=.02)
-    dc=decoupe_champ(C_,cap,.045); pd(panneau('capot_peau',dc,'peinture',N['capot'],rebord=.018)); pd(panneau('capot_dos',dc,'insonorisant',N['capot'],sens=-1,deport=.018))
+    dc=decoupe_champ(C_,cap,.045); pd(panneau('capot_peau',dc,'peinture',N['capot'],rebord=.018)); cap2=[(a*.975,1.55+(b-1.55)*.972) for a,b in cap]; dc=decoupe_champ(C_,cap2,.045); pd(panneau('capot_dos',dc,'insonorisant',N['capot'],sens=-1,deport=.018))
     c=N['capot'].location; tube('gache',[(-.02,1.93-c[1],.79-c[2]),(-.02,1.93-c[1],.765-c[2]),(.02,1.93-c[1],.765-c[2]),(.02,1.93-c[1],.79-c[2])],.004,'chrome',N['capot'],n=8)
+    # baie : raccord moulé entre le pied du montant, l'aile et le capot
+    S=[]
+    for c,xe,ye in ((1.75,.500,1.097),(2.0,.565,1.076),(2.25,.605,1.058),(2.5,.640,1.040),(2.75,.675,1.014),(3.0,.708,.987),(3.25,.733,.958),(3.5,.750,.920),(3.75,.764,.885),(3.95,.766,.862)):
+        p=H.points([hu(c)],[0])[0]; z=float(B.points([S_((ye,1.2))[0]],[vm])[0][2]) if c>3.4 else float(C_.points(np.array([xe]),np.array([ye]))[0][2]); e=np.array([xe,ye,z]); d=(e-p)/max(1e-6,np.linalg.norm(e-p)); n=np.array([d[0],d[1],0])
+        S.append([p-n*.022-[0,0,.012],p-n*.002-[0,0,.0012],p*.5+e*.5-[0,0,.007],e-[0,0,.004],e+n*.014-[0,0,.014]])
+    k_=np.array(S); nz=np.cross(k_[6,2]-k_[3,2],k_[5,3]-k_[5,1])[2]
+    if nz>0: S=S[::-1]
+    o=grille('baie',S,'plastique',X,angle=50); miroir(o,'baie_g',X)
     # joints
     def ligne(S,f,pts,parent,m='joint',w=.005,fermer=False):
         uv=densifie([f(p) for p in pts],.02,fermer); 
@@ -313,19 +321,22 @@ def construire_ext(racine):
         boite('lame',(lg,.018,.016),(lg*.60,-.032,.030),'caoutchouc',e,(0,-.02,0),r=.004)
     # auvent sous le pare-brise et gicleurs
     S=[]
-    for t in np.linspace(-1,1,31):
-        a=abs(t)*.70; y=float(np.interp(a,[0,.30,.55,.69],[1.10,1.085,1.03,.955])); z=float(np.interp(a,[0,.30,.55,.69],[1.0,.995,.975,.945])); x=.70*t
-        S.append([(x,y+.055,z-.045),(x,y+.050,z-.020),(x,y+.02,z-.012),(x,y-.02,z+.004)])
+    for c in np.linspace(-1.85,1.85,37):
+        q=H.points([hu(abs(c))],[0])[0]; x=math.copysign(q[0],c) if c else 0.; y,z=q[1],q[2]; S.append([(x,y+.055,z-.045),(x,y+.050,z-.020),(x,y+.02,z-.012),(x,y-.002,z-.0012),(x*.99,y-.022,z-.014)])
     grille('auvent',S,'plastique',X,inv=True)
     for x in (-.33,.33): 
         q=noeud('gicleur_'+('d' if x>0 else 'g'),X,(x,1.118,.988)); boite('gic',(.030,.016,.012),(0,0,0),'noir_laque',q,(.4,0,0),r=.004); tour('gic2',[(0,.003),(.003,.003),(.004,0)],'chrome',q,n=10,loc=(0,-.006,.006))
     # rétroviseurs extérieurs
     for s,x in (('d',1),('g',-1)):
         c=N['pav_'+s].location; r=noeud('retro_'+s,N['pav_'+s],(.80*x-c[0],.60-c[1],1.005-c[2]))
-        boite('pied',(.10,.055,.030),(.0*x,.012,-.045),'plastique',r,(0,.5*x,0),r=.010)
+        # bras moulé : il part de la tôle de porte et monte se fondre sous la coque
         S=[]
-        for t,w,h in ((.075,.35,.30),(.066,.72,.66),(.045,.92,.90),(.010,1,1),(-.030,1,1),(-.040,.97,.95)):
-            S.append([(.125*x+(.105*w*np.sign(math.cos(a))*abs(math.cos(a))**.55)*x+(.0 if t>0 else 0),t,.010+.066*h*np.sign(math.sin(a))*abs(math.sin(a))**.62-(.012 if math.cos(a)>0 else 0)*abs(math.cos(a))) for a in np.linspace(0,2*math.pi,32,endpoint=False)])
+        for px,py,pz,ry,rz in ((-.040,.012,-.088,.072,.030),(-.012,.012,-.080,.062,.024),(.006,.012,-.070,.048,.018),(.030,.012,-.056,.040,.015),(.056,.012,-.043,.040,.016),(.085,.012,-.028,.046,.020)):
+            S.append([(px*x,py+ry*math.cos(a),pz+rz*math.sin(a)) for a in np.linspace(0,2*math.pi,24,endpoint=False)])
+        grille('pied',S,'noir_laque',r,ferme_v=True,bouchons=True,angle=60,inv=x<0)
+        S=[]
+        for t,w,h in ((.080,.20,.16),(.078,.42,.36),(.071,.64,.60),(.058,.82,.80),(.038,.94,.93),(.012,1,1),(-.030,1,1),(-.038,.985,.975),(-.0415,.95,.93)):
+            S.append([(.125*x+(.105*w*np.sign(math.cos(a))*abs(math.cos(a))**.55)*x+(.0 if t>0 else 0),t,.010+.066*h*np.sign(math.sin(a))*abs(math.sin(a))**.62-(.012 if math.cos(a)>0 else 0)*abs(math.cos(a))) for a in np.linspace(0,2*math.pi,48,endpoint=False)])
         grille('coque',S,'noir_laque',r,ferme_v=True,bouchons=True,angle=45)
         gl=noeud('glace_retro_'+s,r,(.125*x,-.0425,.008)); pts=[(.096*np.sign(math.cos(a))*abs(math.cos(a))**.55*x,.057*np.sign(math.sin(a))*abs(math.sin(a))**.62-(.010 if math.cos(a)>0 else 0)*abs(math.cos(a))) for a in np.linspace(0,2*math.pi,40,endpoint=False)]
         prisme('miroir_'+s,pts,.002,'miroir',gl,r=0); 

@@ -12,6 +12,8 @@ PROFIL=dict(
  bande=[(.622,.901),(.594,.904),(.583,.918),(.576,.938),(.577,.956),(.588,.968)],
  dessus=[(.592,.970),(.606,.976),(.65,.981),(.74,.986),(.86,.988),(1.03,.978)])
 _xi=lambda y,z:.785
+# demi-largeur disponible à l'intérieur des montants et du pare-brise, à hauteur du dessus de planche (mesurée sur la carrosserie)
+def larg_planche(y): return float(np.interp(y,[.60,.71,.75,.79,.83,.87,.91,.95,.99,1.03,1.07],[.768,.759,.753,.740,.727,.705,.678,.643,.603,.554,.46]))-.038
 def recul(x): return .055*(abs(x)/.70)**4
 def bandeau_x(nom,cle,x0,x1,m,parent,n=None,sel=None,dec=0):
     P=np.array(PROFIL[cle]); 
@@ -20,7 +22,7 @@ def bandeau_x(nom,cle,x0,x1,m,parent,n=None,sel=None,dec=0):
     X=np.linspace(x0,x1,n or max(2,int((x1-x0)/.05)+1)); 
     def lim(x,y):   # la planche reste en dedans du vitrage
         if cle!='dessus': return x,y+recul(x)-dec,
-        b=lambda q:float(np.interp(q,[.60,.85,.955,1.03,1.10],[.76,.745,.672,.535,.30]))-.014
+        b=larg_planche
         X_=x*min(1,b(y)/.735); Y_=min(y+recul(X_)*.5,1.045); return float(np.clip(X_,-b(Y_),b(Y_))),Y_
     return grille(nom,[[(*lim(x,y),z) for y,z in P] for x in X],m,parent,angle=60,inv=False)
 
@@ -366,8 +368,13 @@ def surface_porte(B,S_,pt):
         x0,xh,zh=(float(np.interp(y,Y,q)) for q in (X0,XH,ZH)); t=min(1,(z-.74)/(zh-.74)); return min(x-.002,x0+(xh-x0)*(t*t*(3-2*t)*.6+t*.4))
     f.zh=lambda y: float(np.interp(y,Y,ZH)); return f
 def XF(y,z): return _xi(y,min(max(z,.31),.86))-.005
-def flancs(I,N,B,pt,S_):
+def flancs(I,N,B,pt,S_,H):
     """Raccord continu entre planche, porte, bas de caisse et tablier (photos d'une Clio 6), avec joint de porte et manette du capot."""
+    # gorge sombre entre le dessus de planche et le bas du pare-brise
+    S=[]
+    for c in np.linspace(4.45,0,46):
+        p_=H.points([float(np.interp(c,range(13),H.tu))],[0])[0]; yb=min(p_[1]-.045,1.045); xb=min(larg_planche(yb)+.004,p_[0]); S.append([(p_[0]*.985,p_[1]-.010,p_[2]-.006),((p_[0]+xb)/2,(p_[1]+yb)/2,min(p_[2],.975)-.020),(xb,yb,.962),(xb*.985,yb-.012,.974)])
+    S=S+[[(-q[0],q[1],q[2]) for q in l] for l in S[::-1][1:]]; grille('gorge',S,'plastique',I,angle=60)
     f=noeud('flancs',I); prof=[]
     for cle in ('bas','rouleau','bande'): prof+=[(z,y) for y,z in spline(np.array(PROFIL[cle]),3)]
     prof.sort(); PZ=[a for a,_ in prof]; PY=[b+recul(.735) for _,b in prof]
@@ -383,9 +390,9 @@ def flancs(I,N,B,pt,S_):
         # garniture : flanc contre la porte, arête arrondie, pan coupé, paroi du repose-pied
         Z=[.25,.285,.30,.312,.325,.338,.35,.365,.385,.41,.44,.47,.50,.525,.545,.575,.60,.62,.64,.66,.68,.70,.73,.76,.79,.82,.85,.88,.91,.94,.965]; S=[]
         for z in Z:
-            r=yr(z); xe=XF(max(r,.0),z); k=float(np.interp(z,[.68,.72],[1,0])); a=np.array([(XF(.50,.465) if .35<=z<=.575 else xe)-.034,r+.0025]); b=np.array([.690,r+.088]); C=[(XF(.90,z),.935),(XF(r+.15,z),r+.15),(xe,r+.03),(xe-.002,r+.010),(xe-.008,r+.002),(xe-.017,r)]
+            r=yr(z); xe=XF(max(r,.0),z); k=float(np.interp(z,[.68,.72],[1,0])); ym=float(np.interp(z,[.85,.88,.91,.94,.965],[.935,.89,.82,.75,.70])); a=np.array([(XF(.50,.465) if .35<=z<=.575 else xe)-.034,r+.0025]); b=np.array([.690,r+.088]); C=[(XF(min(.90,ym),z),ym),(XF(min(r+.15,ym),z),min(r+.15,ym)),(xe,r+.03),(xe-.002,r+.010),(xe-.008,r+.002),(xe-.017,r)]
             C+=[tuple(a+(b-a)*t) for t in (0,.44,.80,1)]+[(.684,r+.110),(.682,.935)]
-            if k<1: C=C[:6]+[(xe-.02,r+.002+.05*i) for i in range(1,7)]
+            if k<1: C=C[:6]+[(xe-.02,min(ym,r+.002+.05*i)) for i in range(1,7)]
             S.append([(x*p,q,z) for p,q in C])
         o=grille('garniture_pied',S,'plastique_grain',f,angle=48,inv=x<0)
         tube('joint_porte',[(x*(XF(max(yr(z),0),z)+.001),yr(z)+.012,z) for z in Z[2:]],.0075,'caoutchouc',f,n=8,lissage=2)
@@ -504,7 +511,7 @@ def habillage(I,X,D,DH,T_,pt_toit,N,Bs,Hs,S_,R_c):
     # coffre
     boite('coffre_sol',(1.02,.80,.015),(0,-1.45,.545),'moquette',h,r=.003)
     for x in (-1,1):
-        S=[[(x*(.56+.05*t),y,.55),(x*(.60+.04*t),y,.75),(x*(.655),y,.98),(x*.665,y,1.06)] for y,t in ((-1.02,1),(-1.2,.2),(-1.45,.2),(-1.70,.8),(-1.765,.7))]; grille('coffre_f',S,'moquette',h,angle=60)
+        S=[[(x*(.56+.05*t),y,max(.55,min(.735,RAY+.004+math.sqrt(max(0,.375**2-(y+AXE)**2))))),(x*(.60+.04*t),y,.75),(x*(.655),y,.98),(x*.665,y,1.06)] for y,t in [(float(y_),float(np.interp(-y_,[1.02,1.2,1.45,1.70,1.765],[1,.2,.2,.8,.7]))) for y_ in np.linspace(-1.02,-1.765,24)]]; grille('coffre_f',S,'moquette',h,angle=60)
     # seuil nervuré et gâche, comme sur la vraie
     boite('seuil_coffre',(1.16,.075,.12),(0,-1.862,.615),'plastique_grain',h,r=.012)
     for i in range(-24,25):
@@ -521,10 +528,10 @@ def habillage(I,X,D,DH,T_,pt_toit,N,Bs,Hs,S_,R_c):
         for z in np.linspace(.555,1.066,16):
             u,v=R_c((.664,z)); e=Bs.points([u],[v])[0]-Bs.normales([u],[v])[0]*.034; xf=float(np.interp(z,[.55,.75,.98,1.06],[.595,.628,.655,.665])); f0=np.array([xf,-1.74,z]); S.append([tuple(np.array([x,1,1])*(f0*(1-t)+e*t+np.array([.010*math.sin(t*math.pi),0,0]))) for t in (0,.3,.6,.85,1)])
         grille('coffre_bord',S,'plastique_grain',h,angle=60,inv=x>0)
-    t=noeud('tablette',h,(0,-1.09,1.045),(.03,0,0)); CT=lambda e,z:[(-a,b) for a,b in ((.632-e,e),(.640-e,.30),(.628-e,.54),(.600-e,.605-e),(.545-e,.640-e))]; TX=lambda z:Matrix.Translation((0,0,z))@Matrix.Rotation(math.pi/2,4,'X')
+    t=noeud('tablette',h,(0,-1.09,1.045),(.03,0,0)); CT=lambda e,z:[(-a,b) for a,b in ((.618-e,e),(.622-e,.27),(.598-e,.37),(.572-e,.45),(.560-e,.575-e),(.520-e,.615-e),(.45-e,.630-e))]; TX=lambda z:Matrix.Translation((0,0,z))@Matrix.Rotation(math.pi/2,4,'X')
     def plateau(nom,e,ep,m,z): D_=CT(e,z); prisme(nom,D_+[(-a,b) for a,b in D_[::-1]],ep,m,t,TX(z),r=.003)
     plateau('tab_b',0,.012,'plastique_grain',0); plateau('tab',.018,.006,'moquette',.006)
-    for x in (-1,1): boite('tab_appui',(.034,.50,.022),(.650*x,-1.36,1.008),'plastique_grain',h,r=.004); tour('tab_pion',[(0,.014),(.007,.013),(.008,0)],'noir_mat',t,n=16,loc=(.52*x,-.585,.003))
+    for x in (-1,1): D_=[(.602,1.10),(.602,1.40),(.560,1.50),(.548,1.64),(.560,1.70),(.655,1.70),(.668,1.60),(.668,1.10)]; prisme('tab_appui',[(x*a_,b_) for a_,b_ in (D_ if x>0 else D_[::-1])],.018,'plastique_grain',h,TX(1.018),r=.004); tour('tab_pion',[(0,.014),(.007,.013),(.008,0)],'noir_mat',t,n=16,loc=(.52*x,-.585,.003))
     # vérins et cordons : longueur 1, placés entre leurs deux attaches par l'appli (voiture.js)
     for s_ in 'gd':
         for n,r_,m_ in (('verin_corps_',.0095,'noir_laque'),('verin_tige_',.0045,'chrome'),('cordon_',.0016,'noir_mat')): v=noeud(n+s_,I,(0,0,-6)); tube(n,[(0,0,0),(0,0,1)],r_,m_,v,n=10)
@@ -552,8 +559,8 @@ def moteur(I):
     m=noeud('moteur',I); g='plastique_moteur'
     # bac et face avant
     S=[[(x*.70,y,.30),(x*.70,y,.62)] for x in (-1,) for y in (1.0,)]
-    boite('m_fond',(1.36,.98,.02),(0,1.50,.30),'noir_mat',m,r=0); boite('m_tablier',(1.40,.02,.62),(0,1.04,.62),'insonorisant',m,r=0)
-    for x in (-1,1): boite('m_flanc',(.02,.62,.50),(.715*x,1.34,.55),'noir_mat',m,r=0); tour('m_chapelle',[(0,.86),(.035,.86),(.05,.85),(.075,.84),(.10,.80),(.11,.60)],'noir_mat',m,n=28,loc=(.555*x,1.215,-.02)); tour('m_ecrou',[(0,.02),(.016,.018),(.018,0)],'alu',m,n=6,loc=(.555*x,1.215,.838))
+    boite('m_fond',(1.36,.98,.02),(0,1.50,.30),'noir_mat',m,r=0); prisme('m_tablier',[(-.70,.31),(.70,.31),(.70,.87),(.60,.925),(-.60,.925),(-.70,.87)],.02,'insonorisant',m,Matrix.Translation((0,1.05,0)),r=0)
+    for x in (-1,1): boite('m_flanc',(.02,.62,.14),(.700*x,1.34,.765),'noir_mat',m,r=0); tour('m_chapelle',[(0,.86),(.035,.86),(.05,.85),(.075,.84),(.10,.80),(.11,.60)],'noir_mat',m,n=28,loc=(.555*x,1.215,-.02)); tour('m_ecrou',[(0,.02),(.016,.018),(.018,0)],'alu',m,n=6,loc=(.555*x,1.215,.838))
     S=[]
     for x in np.linspace(-.66,.66,19):
         a=abs(x)/.66; ya=1.955-.13*a**2.4; S.append([(x,ya,.752-.0*a),(x,ya-.05,.758),(x,ya-.15,.752),(x,ya-.19,.735),(x,ya-.20,.66)])

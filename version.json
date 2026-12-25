@@ -1,8 +1,11 @@
 {
  "version": 8,
- "octets": 5055540,
- "sha256": "b7340b40bb2d89b00d2119d4484a48eb4b1b7a6c350e10065c8188b5652ec4e4",
+ "octets": 5100596,
+ "sha256": "1acea89cefacc664f1fd8d461229b1d2eeb5efb26991e6dc4853e98e8bc73cbe",
  "nouveautes": [
-  "Nouvelle adresse de l’appli : les mises à jour arrivent maintenant de shadoow111.github.io/cale"
+  "Plage arrière : elle ne traverse plus la carrosserie quand le coffre est grand ouvert",
+  "Pare-brise : la planche de bord et les garnitures ne dépassent plus à travers les montants",
+  "Bas de pare-brise refait, sans vide entre l'aile, le capot et le montant",
+  "Rétroviseurs : nouveau bras fixé à la porte, coque plus arrondie"
  ]
 }
